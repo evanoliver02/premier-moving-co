@@ -76,11 +76,11 @@
     backdrop-filter:blur(6px);
     border-bottom:1px solid rgba(255,255,255,0.08);
   }
-  .nav-row{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; padding:16px 24px; max-width:1180px; margin:0 auto; row-gap:14px; }
+  .nav-row{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; padding:16px 24px; max-width:1180px; margin:0 auto; gap:14px 22px; }
   .logo{ font-family:'Archivo Expanded', sans-serif; font-weight:800; font-size:1.25rem; color:var(--white); letter-spacing:-0.01em; order:1; }
   .logo span{ color:var(--amber); }
-  .nav-links{ display:flex; gap:32px; align-items:center; order:2; }
-  .nav-links a{ color:rgba(255,255,255,0.82); font-weight:600; font-size:0.92rem; transition:color .15s ease; }
+  .nav-links{ display:flex; gap:18px; align-items:center; order:2; }
+  .nav-links a{ color:rgba(255,255,255,0.82); font-weight:600; font-size:0.86rem; transition:color .15s ease; }
   .nav-links a:hover{ color:var(--white); }
   .nav-cta{ display:flex; align-items:center; flex-wrap:wrap; gap:14px; order:3; }
   .nav-phone{ color:var(--white); font-weight:700; font-size:0.92rem; display:flex; align-items:center; gap:6px; white-space:nowrap; }
@@ -134,16 +134,17 @@
   .hero-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center; }
   @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; } }
   .hero-brand{ display:flex; align-items:center; gap:26px; margin-bottom:28px; }
-  .hero-logo{ width:142px; height:142px; flex-shrink:0; border-radius:50%; box-shadow:0 10px 28px rgba(0,0,0,0.35); }
-  .hero-trust{ display:flex; flex-direction:column; gap:14px; padding-left:26px; border-left:2px solid var(--amber); }
-  .hero-trust li{ display:flex; align-items:center; gap:12px; font-family:'Archivo',sans-serif; font-weight:700; font-size:1.1rem; line-height:1.25; color:var(--white); }
-  .hero-trust svg{ width:24px; height:24px; flex-shrink:0; color:var(--amber); }
-  @media (max-width:480px){
-    .hero-brand{ gap:16px; }
-    .hero-logo{ width:112px; height:112px; }
-    .hero-trust{ padding-left:16px; gap:12px; }
-    .hero-trust li{ font-size:0.95rem; gap:10px; }
-    .hero-trust svg{ width:20px; height:20px; }
+  .hero-logo{ width:clamp(180px, 19vw, 240px); height:auto; aspect-ratio:1; flex-shrink:0; border-radius:50%; box-shadow:0 10px 28px rgba(0,0,0,0.35); }
+  .hero-trust{ display:flex; flex-direction:column; gap:16px; padding-left:26px; border-left:2px solid var(--amber); }
+  .hero-trust li{ display:flex; align-items:center; gap:12px; font-family:'Archivo',sans-serif; font-weight:700; font-size:1rem; line-height:1.25; color:var(--white); }
+  .hero-trust svg{ width:22px; height:22px; flex-shrink:0; color:var(--amber); }
+  @media (max-width:600px){
+    /* Phones: big centered logo, smaller text stacked underneath */
+    .hero-brand{ flex-direction:column; gap:20px; margin-bottom:24px; }
+    .hero-logo{ width:210px; }
+    .hero-trust{ padding-left:0; border-left:none; gap:8px; }
+    .hero-trust li{ font-size:0.9rem; gap:10px; }
+    .hero-trust svg{ width:18px; height:18px; }
   }
   .hero-badge{
     display:inline-flex; align-items:center; gap:8px;
@@ -152,14 +153,20 @@
     font-size:0.76rem; letter-spacing:0.1em; text-transform:uppercase;
     padding:8px 16px; border-radius:999px; margin-bottom:22px;
   }
-  .hero h1{ font-size:3.4rem; color:var(--white); margin-bottom:20px; }
-  @media (max-width:600px){ .hero h1{ font-size:2.3rem; } }
-  .hero p.lead{ font-size:1.15rem; color:rgba(255,255,255,0.78); max-width:520px; margin-bottom:34px; }
-  .hero-actions{ display:flex; gap:16px; flex-wrap:wrap; }
+  .hero h1{ font-size:2.1rem; color:var(--white); margin-bottom:12px; }
+  .hero p.lead{ font-size:1rem; color:rgba(255,255,255,0.78); max-width:520px; margin-bottom:24px; }
+  .hero-actions{ display:flex; align-items:center; gap:14px 22px; flex-wrap:wrap; }
+  @media (max-width:600px){
+    .hero{ padding:32px 0 48px; }
+    .hero-grid{ gap:36px; }
+    .hero h1{ font-size:1.6rem; text-align:center; }
+    .hero p.lead{ font-size:0.95rem; text-align:center; margin-bottom:20px; }
+    .hero-actions{ flex-direction:column; }
+  }
   .hero-rating{
     display:flex; align-items:center; gap:10px; flex-wrap:wrap;
-    margin-top:22px; font-family:'Archivo',sans-serif; font-weight:700;
-    font-size:0.92rem; color:rgba(255,255,255,0.82);
+    font-family:'Archivo',sans-serif; font-weight:700;
+    font-size:0.88rem; color:rgba(255,255,255,0.82);
   }
   .hero-rating-stars{ color:var(--amber); letter-spacing:2px; font-size:1rem; }
 
@@ -249,14 +256,19 @@
   .oos-list li{ display:flex; gap:10px; align-items:flex-start; font-size:0.95rem; color:rgba(255,255,255,0.88); }
   .oos-list li svg{ flex-shrink:0; width:18px; height:18px; stroke:var(--amber); margin-top:2px; }
   .state-map{
-    background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12);
+    background:#FBE9D7; border:1px solid #F3D3B3;
     border-radius:16px; padding:36px; position:relative;
   }
+  .state-map .eyebrow{ color:#8F4712; }
+  .state-map .route-stop .rlabel{ color:#8F4712; }
+  .state-map .route-stop .rplace{ color:var(--navy-deep); }
+  .state-map .route-stop::before{ background:var(--white); }
+  .state-map .route-stop.end::before{ background:var(--amber); border-color:var(--navy-deep); }
   .state-map .route-line{ padding-left:30px; }
   .state-map .route-stop{ padding-bottom:34px; }
   .state-map .route-stop .rplace{ font-size:1.3rem; }
   .state-map .badge-mid{
-    display:inline-block; margin-top:6px; font-size:0.82rem; color:rgba(255,255,255,0.55);
+    display:inline-block; margin-top:6px; font-size:0.82rem; color:#4A5870;
   }
 
   /* ---------- GALLERY ---------- */
@@ -421,7 +433,6 @@
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 6l8 7 8-7"/></svg>
         <span class="txt">pmovingco@gmail.com</span>
       </a>
-      <a href="#quote" class="btn btn-primary" style="padding:11px 20px; font-size:0.85rem;">Free Quote</a>
     </div>
     <nav class="nav-links" id="navLinks">
       <a href="#home">Home</a>
@@ -456,7 +467,6 @@
 <div class="mobile-bar">
   <div class="mobile-bar-inner">
     <a href="tel:909-205-3479" class="call">CALL NOW</a>
-    <a href="#quote" class="quote">FREE QUOTE</a>
   </div>
 </div>
 
@@ -475,24 +485,23 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>
             <span>15+ Years of Experience</span>
           </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>Helping People Move in Every State</span>
+          </li>
         </ul>
-      </div>
-      <div class="hero-badge">
-        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M3 12h18M14 6l6 6-6 6"/></svg>
-        Helping People Move in Every State
       </div>
       <h1>Moving to Another State? We'll Get You There.</h1>
       <p class="lead">State-to-state moves anywhere in the country. Call or text Evan for a free quote.</p>
       <div class="hero-actions">
-        <a href="#quote" class="btn btn-primary">Get a Free Quote</a>
         <a href="tel:909-205-3479" class="btn btn-outline">
           <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.81.35 1.6.68 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.74-1.25a2 2 0 0 1 2.11-.45c.74.33 1.53.56 2.34.68A2 2 0 0 1 22 16.92z"/></svg>
           Call Now
         </a>
-      </div>
-      <div class="hero-rating">
-        <span class="hero-rating-stars" aria-hidden="true">★★★★★</span>
-        <span>(389 five star reviews)</span>
+        <div class="hero-rating">
+          <span class="hero-rating-stars" aria-hidden="true">★★★★★</span>
+          <span>(389 five star reviews)</span>
+        </div>
       </div>
     </div>
     <!-- Quote form: FormSubmit emails each lead to the address in the action URL -->
