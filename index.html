@@ -133,6 +133,18 @@
   }
   .hero-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center; }
   @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; } }
+  .hero-brand{ display:flex; align-items:center; gap:26px; margin-bottom:28px; }
+  .hero-logo{ width:142px; height:142px; flex-shrink:0; border-radius:50%; box-shadow:0 10px 28px rgba(0,0,0,0.35); }
+  .hero-trust{ display:flex; flex-direction:column; gap:14px; padding-left:26px; border-left:2px solid var(--amber); }
+  .hero-trust li{ display:flex; align-items:center; gap:12px; font-family:'Archivo',sans-serif; font-weight:700; font-size:1.1rem; line-height:1.25; color:var(--white); }
+  .hero-trust svg{ width:24px; height:24px; flex-shrink:0; color:var(--amber); }
+  @media (max-width:480px){
+    .hero-brand{ gap:16px; }
+    .hero-logo{ width:112px; height:112px; }
+    .hero-trust{ padding-left:16px; gap:12px; }
+    .hero-trust li{ font-size:0.95rem; gap:10px; }
+    .hero-trust svg{ width:20px; height:20px; }
+  }
   .hero-badge{
     display:inline-flex; align-items:center; gap:8px;
     background:rgba(232,135,58,0.14); border:1px solid rgba(232,135,58,0.4);
@@ -452,6 +464,19 @@
 <section class="hero" id="home">
   <div class="wrap hero-grid">
     <div>
+      <div class="hero-brand">
+        <img src="logo.png" width="284" height="284" alt="Premier Moving Co. logo: We Make Moving Easy" class="hero-logo">
+        <ul class="hero-trust">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M12 17.5l-2.6-2.5a1.7 1.7 0 0 1 2.6-2.2 1.7 1.7 0 0 1 2.6 2.2z"/></svg>
+            <span>Family-Owned Business</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>
+            <span>15+ Years of Experience</span>
+          </li>
+        </ul>
+      </div>
       <div class="hero-badge">
         <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M3 12h18M14 6l6 6-6 6"/></svg>
         Helping People Move in Every State
