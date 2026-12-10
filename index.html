@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Premier Moving Co. | Local &amp; Out-of-State Movers in [CITY / AREA]</title>
-<meta name="description" content="Premier Moving Co. provides professional local and out-of-state moving services in [CITY / AREA]. Get a free moving quote today. Careful handling, clear communication, and reliable long-distance moving.">
-<meta name="keywords" content="movers near me, moving company in [CITY], local movers [CITY], out-of-state movers, long-distance movers [CITY], interstate moving company, residential movers [CITY]">
+<title>State-to-State Movers Nationwide | Premier Moving Co.</title>
+<meta name="description" content="Moving to another state? Premier Moving Co. helps with state-to-state moves anywhere in the country. Call or text Evan at 909-205-3479 for a free quote.">
+<meta name="keywords" content="state-to-state movers, out-of-state movers, long-distance movers, interstate movers, nationwide movers, cross-country movers">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Archivo+Expanded:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -84,6 +84,7 @@
   .nav-links a:hover{ color:var(--white); }
   .nav-cta{ display:flex; align-items:center; flex-wrap:wrap; gap:14px; order:3; }
   .nav-phone{ color:var(--white); font-weight:700; font-size:0.92rem; display:flex; align-items:center; gap:6px; white-space:nowrap; }
+  .nav-quote{ color:var(--amber); font-style:italic; }
   .menu-btn{
     display:none; order:4; background:none; border:none; color:var(--white); font-size:1.5rem; line-height:1;
     cursor:pointer; padding:4px 2px; margin-left:auto;
@@ -128,7 +129,7 @@
       radial-gradient(circle at 82% 18%, rgba(232,135,58,0.16), transparent 45%),
       linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
     color:var(--white);
-    padding:120px 0 100px;
+    padding:72px 0 80px;
   }
   .hero-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center; }
   @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; } }
@@ -315,6 +316,19 @@
   #oosFields{ display:none; }
   #oosFields.show{ display:grid; }
   .form-submit{ width:100%; margin-top:8px; padding:16px; font-size:1rem; }
+  .form-submit:disabled{ opacity:.65; cursor:wait; }
+  .quote-form{ scroll-margin-top:150px; }
+  .quote-form h2{ font-size:1.5rem; }
+  .quote-form .form-intro{ color:var(--slate); margin:8px 0 20px; }
+  .quote-form .form-field{ min-width:0; }
+  .quote-form .form-field input, .quote-form .form-field select{ width:100%; min-height:48px; font-size:1rem; }
+  .form-note{ margin-top:16px; font-size:0.78rem; color:var(--slate); }
+  .form-status{ font-weight:600; }
+  .form-status.ok{ margin-top:12px; color:#1D6B3A; }
+  .form-status.error{ margin-top:12px; color:#A32A1C; }
+  .form-status a{ text-decoration:underline; }
+  @media (max-width:900px){ .quote-form{ scroll-margin-top:200px; } }
+  @media (max-width:560px){ form.quote-form{ padding:26px 20px; } }
 
   /* ---------- REVIEWS ---------- */
   .rev-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
@@ -386,15 +400,16 @@
     <a href="#home" class="logo">PREMIER<span>MOVING CO.</span></a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">&#9776;</button>
     <div class="nav-cta">
-      <a href="tel:909-362-1291" class="nav-phone">
+      <a href="tel:909-205-3479" class="nav-phone">
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.81.35 1.6.68 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.74-1.25a2 2 0 0 1 2.11-.45c.74.33 1.53.56 2.34.68A2 2 0 0 1 22 16.92z"/></svg>
-        <span class="txt">909-362-1291</span>
+        <span class="txt">909-205-3479</span>
+        <span class="nav-quote">&ldquo;Speak with Evan today!&rdquo;</span>
       </a>
       <a href="mailto:pmovingco@gmail.com" class="nav-phone">
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 6l8 7 8-7"/></svg>
         <span class="txt">pmovingco@gmail.com</span>
       </a>
-      <a href="mailto:pmovingco@gmail.com" class="btn btn-primary" style="padding:11px 20px; font-size:0.85rem;">Free Quote</a>
+      <a href="#quote" class="btn btn-primary" style="padding:11px 20px; font-size:0.85rem;">Free Quote</a>
     </div>
     <nav class="nav-links" id="navLinks">
       <a href="#home">Home</a>
@@ -428,8 +443,8 @@
 <!-- mobile sticky action bar -->
 <div class="mobile-bar">
   <div class="mobile-bar-inner">
-    <a href="tel:909-362-1291" class="call">CALL NOW</a>
-    <a href="mailto:pmovingco@gmail.com" class="quote">FREE QUOTE</a>
+    <a href="tel:909-205-3479" class="call">CALL NOW</a>
+    <a href="#quote" class="quote">FREE QUOTE</a>
   </div>
 </div>
 
@@ -439,13 +454,13 @@
     <div>
       <div class="hero-badge">
         <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M3 12h18M14 6l6 6-6 6"/></svg>
-        Specializing in Out-of-State &amp; Long-Distance Moves
+        Helping People Move in Every State
       </div>
-      <h1>Moving Made Simple</h1>
-      <p class="lead">Professional local and out-of-state moving services you can count on. Let us handle the heavy lifting — from the first box to the last mile.</p>
+      <h1>Moving to Another State? We'll Get You There.</h1>
+      <p class="lead">State-to-state moves anywhere in the country. Call or text Evan for a free quote.</p>
       <div class="hero-actions">
-        <a href="mailto:pmovingco@gmail.com" class="btn btn-primary">Get a Free Quote</a>
-        <a href="tel:909-362-1291" class="btn btn-outline">
+        <a href="#quote" class="btn btn-primary">Get a Free Quote</a>
+        <a href="tel:909-205-3479" class="btn btn-outline">
           <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.81.35 1.6.68 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.74-1.25a2 2 0 0 1 2.11-.45c.74.33 1.53.56 2.34.68A2 2 0 0 1 22 16.92z"/></svg>
           Call Now
         </a>
@@ -455,20 +470,82 @@
         <span>(389 five star reviews)</span>
       </div>
     </div>
-    <div class="route-card">
-      <div class="eyebrow on-dark">Sample Route</div>
-      <div class="route-line">
-        <div class="route-stop">
-          <div class="rlabel">Moving From</div>
-          <div class="rplace">[ORIGIN CITY, STATE]</div>
+    <!-- Quote form: FormSubmit emails each lead to the address in the action URL -->
+    <form class="quote-form" id="quote" action="https://formsubmit.co/pmovingco@gmail.com" method="POST">
+      <h2>Get Your Free Quote</h2>
+      <p class="form-intro">Tell us about your move and Evan will get back to you.</p>
+      <input type="hidden" name="_subject" value="New moving quote request">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="form-row">
+        <div class="form-field">
+          <label for="qFrom">Moving from</label>
+          <input id="qFrom" name="Moving from" type="text" placeholder="City, state" required>
         </div>
-        <div class="route-stop end">
-          <div class="rlabel">Moving To</div>
-          <div class="rplace">[DESTINATION CITY, STATE]</div>
+        <div class="form-field">
+          <label for="qTo">Moving to</label>
+          <input id="qTo" name="Moving to" type="text" placeholder="City, state" required>
+        </div>
+        <div class="form-field">
+          <label for="qDate">Move date (optional)</label>
+          <input id="qDate" name="Move date" type="date">
+        </div>
+        <div class="form-field">
+          <label for="qSize">Home size</label>
+          <select id="qSize" name="Home size" required>
+            <option value="">Choose one</option>
+            <option>Studio or a few items</option>
+            <option>1 bedroom</option>
+            <option>2 bedrooms</option>
+            <option>3 bedrooms</option>
+            <option>4+ bedrooms</option>
+            <option>Office or business</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="qName">Your name</label>
+          <input id="qName" name="Name" type="text" autocomplete="name" required>
+        </div>
+        <div class="form-field">
+          <label for="qPhone">Phone number</label>
+          <input id="qPhone" name="Phone" type="tel" autocomplete="tel" required>
         </div>
       </div>
-      <div class="route-foot">Local move across town or a full state-to-state relocation — we plan the route, you skip the stress.</div>
-    </div>
+      <button type="submit" class="btn btn-primary form-submit" id="quoteSubmit">Get My Free Quote</button>
+      <p class="form-note">By sending this, you agree that we may call or text you about your quote.</p>
+      <p class="form-status" id="quoteStatus" role="status"></p>
+    </form>
+    <script>
+      (function(){
+        const form = document.getElementById('quote');
+        const button = document.getElementById('quoteSubmit');
+        const status = document.getElementById('quoteStatus');
+        form.addEventListener('submit', async function(e){
+          e.preventDefault();
+          if(button.disabled) return;
+          button.disabled = true;
+          button.textContent = 'Sending...';
+          status.className = 'form-status';
+          status.textContent = '';
+          try{
+            const res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+              method:'POST', headers:{ Accept:'application/json' }, body:new FormData(form)
+            });
+            const data = await res.json();
+            if(!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'Form not sent');
+            form.reset();
+            status.classList.add('ok');
+            status.textContent = 'Thank you! Your request was sent. Evan will be in touch soon.';
+          }catch(err){
+            console.error('Quote form:', err);
+            status.classList.add('error');
+            status.innerHTML = 'Sorry, that didn\'t send. Please call or text Evan at <a href="tel:909-205-3479">909-205-3479</a>.';
+          }
+          button.disabled = false;
+          button.textContent = 'Get My Free Quote';
+        });
+      })();
+    </script>
   </div>
 </section>
 
@@ -477,7 +554,7 @@
   <div class="strip-inner" id="stripInner"></div>
 </div>
 <script>
-  const items = ["Out-of-State Moving","Local Moving","Free Quotes","Careful Handling","Long-Distance Specialists","Clear Communication"];
+  const items = ["State-to-State Moves","Anywhere in the Country","Free Quotes","Careful Handling","Long-Distance Specialists","Clear Communication"];
   const el = document.getElementById('stripInner');
   const dot = '<span style="opacity:.5">&#9679;</span>';
   let html = '';
@@ -505,7 +582,7 @@
       <div class="svc-card">
         <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></div>
         <h3>Local Moving</h3>
-        <p>Professional moving services for homes, apartments, and condos across [CITY / AREA] and nearby communities.</p>
+        <p>Staying close to home? We help with local moves too.</p>
       </div>
 
       <div class="svc-card">
@@ -654,16 +731,14 @@
         <span class="rev-oos-tag">Long-Distance Move</span>
       </div>
     </div>
-
-    <div class="placeholder-note">Want more reviews here? Add additional testimonials or link directly to your Google review listing.</div>
   </div>
 </section>
 
 <footer>
   <div class="wrap footer-row">
     <span>&copy; <span id="yr"></span> Premier Moving Co.. All rights reserved.</span>
-    <span>[CITY / AREA] · [CITIES / AREAS SERVED]</span>
-    <a href="tel:909-362-1291">909-362-1291</a>
+    <span>State-to-state moves anywhere in the country</span>
+    <a href="tel:909-205-3479">909-205-3479</a>
   </div>
 </footer>
 <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
