@@ -77,8 +77,13 @@
     border-bottom:1px solid rgba(255,255,255,0.08);
   }
   .nav-row{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; padding:16px 24px; max-width:1180px; margin:0 auto; gap:14px 22px; }
-  .logo{ font-family:'Archivo Expanded', sans-serif; font-weight:800; font-size:1.25rem; color:var(--white); letter-spacing:-0.01em; order:1; }
-  .logo span{ color:var(--amber); }
+  .logo{ font-family:'Archivo Expanded', sans-serif; font-weight:800; font-size:1.25rem; color:var(--white); letter-spacing:-0.01em; order:1; display:flex; align-items:center; gap:12px; }
+  .logo-img{ width:52px; height:52px; flex-shrink:0; border-radius:50%; }
+  .logo-text span{ color:var(--amber); }
+  @media (max-width:420px){
+    .logo{ font-size:1.05rem; gap:10px; }
+    .logo-img{ width:44px; height:44px; }
+  }
   .nav-links{ display:flex; gap:18px; align-items:center; order:2; }
   .nav-links a{ color:rgba(255,255,255,0.82); font-weight:600; font-size:0.86rem; transition:color .15s ease; }
   .nav-links a:hover{ color:var(--white); }
@@ -428,7 +433,7 @@
 <!-- ================= HEADER ================= -->
 <header>
   <div class="nav-row">
-    <a href="#home" class="logo">PREMIER<span>MOVING CO.</span></a>
+    <a href="#home" class="logo"><img src="logo.png" width="284" height="284" alt="" class="logo-img"><span class="logo-text">PREMIER<span>MOVING CO.</span></span></a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">&#9776;</button>
     <div class="nav-cta">
       <a href="tel:909-205-3479" class="nav-phone">
