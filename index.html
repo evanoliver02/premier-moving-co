@@ -70,47 +70,51 @@
   @media (max-width:768px){ section{ padding:60px 0; } }
 
   /* ---------- HEADER ---------- */
+  /* Thin contact bar on top, then one row: logo left, menu right */
   header{
     position:sticky; top:0; z-index:100;
     background:#4A1017;
-    backdrop-filter:blur(6px);
-    border-bottom:1px solid rgba(255,255,255,0.08);
+    border-bottom:3px solid var(--amber);
   }
-  .nav-row{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; padding:16px 24px; max-width:1180px; margin:0 auto; gap:14px 22px; }
-  .logo{ font-family:'Archivo Expanded', sans-serif; font-weight:800; font-size:1.25rem; color:var(--white); letter-spacing:-0.01em; order:1; display:flex; align-items:center; gap:12px; }
+  .topbar{ background:#360A10; }
+  .topbar-inner{
+    max-width:1180px; margin:0 auto; padding:7px 24px;
+    display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:4px 26px;
+  }
+  .topbar-link{ display:flex; align-items:center; gap:7px; color:rgba(255,255,255,0.9); font-weight:600; font-size:0.84rem; white-space:nowrap; }
+  .topbar-link:hover{ color:var(--white); }
+  .topbar-link svg{ width:14px; height:14px; flex-shrink:0; }
+  .topbar-phone{ color:var(--white); font-weight:700; }
+  .nav-quote{ color:var(--amber); font-style:italic; }
+  .nav-row{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; padding:12px 24px; max-width:1180px; margin:0 auto; gap:10px 22px; }
+  .logo{ font-family:'Archivo Expanded', sans-serif; font-weight:800; font-size:1.25rem; color:var(--white); letter-spacing:-0.01em; display:flex; align-items:center; gap:12px; }
   .logo-img{ width:52px; height:52px; flex-shrink:0; border-radius:50%; }
   .logo-text span{ color:var(--amber); }
-  @media (max-width:420px){
-    .logo{ font-size:1.05rem; gap:10px; }
-    .logo-img{ width:44px; height:44px; }
-  }
-  .nav-links{ display:flex; gap:18px; align-items:center; order:2; }
-  .nav-links a{ color:rgba(255,255,255,0.82); font-weight:600; font-size:0.86rem; transition:color .15s ease; }
-  .nav-links a:hover{ color:var(--white); }
-  .nav-cta{ display:flex; align-items:center; flex-wrap:wrap; gap:14px; order:3; }
-  .nav-phone{ color:var(--white); font-weight:700; font-size:0.92rem; display:flex; align-items:center; gap:6px; white-space:nowrap; }
-  .nav-quote{ color:var(--amber); font-style:italic; }
+  .nav-links{ display:flex; gap:30px; align-items:center; }
+  .nav-links a{ color:rgba(255,255,255,0.85); font-weight:600; font-size:0.92rem; transition:color .15s ease; }
+  .nav-links a:hover{ color:var(--amber); }
   .menu-btn{
-    display:none; order:4; background:none; border:none; color:var(--white); font-size:1.5rem; line-height:1;
-    cursor:pointer; padding:4px 2px; margin-left:auto;
+    display:none; background:none; border:none; color:var(--white); font-size:1.5rem; line-height:1;
+    cursor:pointer; padding:4px 2px;
   }
   @media (max-width:900px){
-    .nav-row{ column-gap:16px; }
-    .menu-btn{ display:block; order:2; margin-left:0; }
-    /* Row 1: logo + hamburger. Row 2: phone/email/CTA (always visible). Row 3: nav links (toggled). */
-    .nav-cta{ order:3; flex-basis:100%; width:100%; justify-content:flex-start; gap:10px 22px; }
+    .menu-btn{ display:block; }
     .nav-links{
-      order:4; flex-basis:100%; width:100%; display:none;
+      flex-basis:100%; width:100%; display:none;
       flex-direction:column; align-items:flex-start; gap:2px;
-      padding-top:10px; border-top:1px solid rgba(255,255,255,0.1);
+      padding-top:8px; border-top:1px solid rgba(255,255,255,0.1);
     }
     .nav-links.open{ display:flex; }
     .nav-links a{ padding:8px 2px; width:100%; }
-    .nav-phone span.txt{ display:inline; }
+  }
+  @media (max-width:600px){
+    .topbar-inner{ justify-content:center; padding:6px 16px; }
+    .topbar-link{ font-size:0.8rem; }
+    .nav-row{ padding:10px 16px; }
   }
   @media (max-width:420px){
-    .nav-phone{ font-size:0.82rem; }
-    .nav-cta .btn{ padding:9px 14px; font-size:0.8rem; }
+    .logo{ font-size:1.05rem; gap:10px; }
+    .logo-img{ width:44px; height:44px; }
   }
 
   /* mobile sticky action bar */
@@ -432,20 +436,22 @@
 
 <!-- ================= HEADER ================= -->
 <header>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a href="tel:909-205-3479" class="topbar-link topbar-phone">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.81.35 1.6.68 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.74-1.25a2 2 0 0 1 2.11-.45c.74.33 1.53.56 2.34.68A2 2 0 0 1 22 16.92z"/></svg>
+        <span>909-205-3479</span>
+        <span class="nav-quote">&ldquo;Speak with Evan today!&rdquo;</span>
+      </a>
+      <a href="mailto:pmovingco@gmail.com" class="topbar-link">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 6l8 7 8-7"/></svg>
+        <span>pmovingco@gmail.com</span>
+      </a>
+    </div>
+  </div>
   <div class="nav-row">
     <a href="#home" class="logo"><img src="logo.png" width="284" height="284" alt="" class="logo-img"><span class="logo-text">PREMIER<span>MOVING CO.</span></span></a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">&#9776;</button>
-    <div class="nav-cta">
-      <a href="tel:909-205-3479" class="nav-phone">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.81.35 1.6.68 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.74-1.25a2 2 0 0 1 2.11-.45c.74.33 1.53.56 2.34.68A2 2 0 0 1 22 16.92z"/></svg>
-        <span class="txt">909-205-3479</span>
-        <span class="nav-quote">&ldquo;Speak with Evan today!&rdquo;</span>
-      </a>
-      <a href="mailto:pmovingco@gmail.com" class="nav-phone">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 6l8 7 8-7"/></svg>
-        <span class="txt">pmovingco@gmail.com</span>
-      </a>
-    </div>
     <nav class="nav-links" id="navLinks">
       <a href="#home">Home</a>
       <a href="#services">Services</a>
