@@ -2,7 +2,7 @@
 // Edit the ROUTES list below, then run from the project folder:  node tools/build-routes.mjs
 import fs from 'node:fs';
 
-const SITE = 'https://premier-moving-co.vercel.app'; // change this if you get your own domain
+const SITE = 'https://premiermovingusa.com'; // change this if you get your own domain
 const PHONE = '909-362-1291';
 const CALL = '909-362-1291'; // Call Now buttons and the header phone line
 
