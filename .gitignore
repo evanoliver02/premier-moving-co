@@ -1,0 +1,5 @@
+# Private: agent list and email login. Never commit (the site publishes everything in this repo).
+outreach/
+
+# Local preview settings
+.claude/

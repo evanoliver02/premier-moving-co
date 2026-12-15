@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://premier-moving-co.vercel.app/sitemap.xml
