@@ -226,20 +226,19 @@ header{ position:sticky; top:0; z-index:100; background:var(--maroon); border-bo
 
 /* ---------- GALLERY ---------- */
 .gallery{ background:var(--white); }
-.gallery-grid{ display:grid; grid-template-columns:0.9fr 1fr; gap:64px; align-items:center; }
+.gallery-grid{ display:grid; grid-template-columns:1.2fr 1fr; gap:64px; align-items:center; margin-bottom:40px; }
 .gallery h2{ font-size:2.2rem; margin:10px 0 16px; text-wrap:balance; }
 .gallery .lead{ color:var(--muted); font-size:1.05rem; margin-bottom:28px; max-width:480px; }
 .load-list{ display:grid; gap:14px; }
 .load-list li{ display:flex; align-items:center; gap:14px; font-family:var(--font-head); font-weight:600; font-size:1rem; color:var(--ink); }
 .load-list .tick{ width:36px; height:36px; border-radius:50%; background:var(--cream); color:var(--maroon); display:inline-flex; align-items:center; justify-content:center; }
 .load-list .tick svg{ width:18px; height:18px; }
-/* Photos are small originals (about 360-480px wide), so the mosaic is capped near that size to stay sharp */
-.mosaic{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; width:100%; max-width:480px; justify-self:end; }
+/* Photos are small originals (300-640px), so tiles stay around 250px wide to look sharp */
+.photo-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; max-width:1040px; margin:0 auto; }
 .shot{ position:relative; display:block; width:100%; padding:0; border:none; border-radius:var(--radius); overflow:hidden; background:var(--cream); cursor:zoom-in; box-shadow:0 10px 24px rgba(46,10,14,0.14); }
+.shot{ aspect-ratio:3 / 4; }
 .shot img{ width:100%; height:100%; object-fit:cover; transition:transform .25s ease; }
 .shot:hover img{ transform:scale(1.04); }
-.shot.wide{ grid-column:1 / -1; aspect-ratio:480 / 356; }
-.shot.tall{ aspect-ratio:3 / 4; }
 .zoom-hint{ position:absolute; right:10px; bottom:10px; width:34px; height:34px; border-radius:50%; background:rgba(46,10,14,0.75); color:var(--white); display:flex; align-items:center; justify-content:center; }
 .zoom-hint svg{ width:16px; height:16px; }
 .lightbox{ margin:auto; padding:0; border:none; background:transparent; max-width:none; max-height:none; overflow:visible; }
@@ -249,8 +248,12 @@ header{ position:sticky; top:0; z-index:100; background:var(--maroon); border-bo
 .lightbox figcaption{ color:var(--on-dark); font-family:var(--font-head); font-weight:600; text-align:center; }
 .lightbox-close{ position:fixed; top:16px; right:16px; width:48px; height:48px; border-radius:50%; border:none; background:var(--white); color:var(--maroon-deep); cursor:pointer; display:flex; align-items:center; justify-content:center; }
 .lightbox-close svg{ width:22px; height:22px; }
-@media (max-width:900px){ .gallery-grid{ grid-template-columns:1fr; gap:36px; } .mosaic{ justify-self:center; } }
-@media (max-width:600px){ .gallery h2{ font-size:1.75rem; } .mosaic{ gap:10px; } .zoom-hint{ width:28px; height:28px; right:6px; bottom:6px; } .zoom-hint svg{ width:14px; height:14px; } }
+.lightbox-nav{ position:fixed; top:50%; transform:translateY(-50%); width:48px; height:48px; border-radius:50%; border:none; background:rgba(255,255,255,0.92); color:var(--maroon-deep); cursor:pointer; display:flex; align-items:center; justify-content:center; }
+.lightbox-nav svg{ width:24px; height:24px; }
+.lightbox-prev{ left:16px; } .lightbox-next{ right:16px; }
+@media (max-width:600px){ .lightbox-nav{ top:auto; bottom:20px; transform:none; } .lightbox-prev{ left:calc(50% - 60px); } .lightbox-next{ right:calc(50% - 60px); } }
+@media (max-width:900px){ .gallery-grid{ grid-template-columns:1fr; gap:28px; } .photo-grid{ grid-template-columns:repeat(3,1fr); } }
+@media (max-width:600px){ .gallery h2{ font-size:1.75rem; } .photo-grid{ grid-template-columns:repeat(2,1fr); gap:10px; } .zoom-hint{ width:28px; height:28px; right:6px; bottom:6px; } .zoom-hint svg{ width:14px; height:14px; } }
 
 /* ---------- HOW IT WORKS ---------- */
 .how{ background:var(--maroon); }
