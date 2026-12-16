@@ -349,3 +349,17 @@ footer{ background:var(--maroon); color:var(--on-dark-muted); padding:44px 0 32p
 /* ---------- REVIEW TOTAL (reviews section) ---------- */
 .rev-total{ display:inline-flex; align-items:center; gap:10px; margin-top:16px; padding:8px 16px; border-radius:999px; background:var(--cream); font-family:var(--font-head); font-weight:700; font-size:0.95rem; color:var(--ink); }
 .rev-total .stars{ color:var(--maroon-soft); }
+
+/* Local moving band on the home page */
+.local-band{ background:var(--cream-light); }
+.local-actions{ display:flex; flex-wrap:wrap; gap:14px 24px; align-items:center; justify-content:center; margin-top:8px; }
+.local-link{ color:var(--maroon); font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.local-link:hover{ color:var(--maroon-soft); }
+@media (max-width:600px){ .local-actions .btn-cta{ width:100%; } }
+.local-form{ max-width:1000px; margin:36px auto 0; background:var(--white); border:1px solid var(--cream-line); border-radius:var(--radius); padding:24px 26px 18px; }
+.local-form-title{ font-family:var(--font-head); font-weight:700; color:var(--maroon); margin-bottom:14px; }
+.local-form-grid{ display:grid; grid-template-columns:repeat(4, 1fr) auto; gap:14px; align-items:end; }
+.local-form-grid .btn-cta{ min-height:48px; white-space:nowrap; }
+.local-form .form-note{ margin-top:12px; }
+@media (max-width:900px){ .local-form-grid{ grid-template-columns:1fr 1fr; } .local-form-grid .btn-cta{ grid-column:1 / -1; width:100%; } }
+@media (max-width:560px){ .local-form{ padding:20px 18px 16px; } .local-form-grid{ grid-template-columns:1fr; } }

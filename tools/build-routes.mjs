@@ -122,55 +122,7 @@ function page(r) {
     ['Do you move from other states too?', `Yes. We move people state to state anywhere in the country, not only from California. Moving to ${r.state} from somewhere else? Just ask.`],
   ];
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${esc(title)}</title>
-<meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${SITE}/${r.slug}/">
-<meta name="theme-color" content="#4A1017">
-<link rel="icon" type="image/png" href="../logo.png">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Premier Moving Co.">
-<meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${SITE}/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css">
-<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, '\\u003c')}</script>
-</head>
-<body>
-
-<header id="siteHeader">
-  <div class="topbar">
-    <div class="topbar-inner">
-      <a href="tel:${CALL}" class="topbar-link topbar-phone">${ICON_PHONE}<span>${CALL}</span><span class="nav-quote">&ldquo;Speak with Derek today!&rdquo;</span></a>
-      <a href="mailto:pmovingco@gmail.com" class="topbar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 6l8 7 8-7"/></svg><span>pmovingco@gmail.com</span></a>
-    </div>
-  </div>
-  <div class="nav-row">
-    <a href="../" class="logo"><img src="../logo.png" width="284" height="284" alt="" class="logo-img"><span class="logo-text">PREMIER <span>MOVING CO.</span></span></a>
-    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-    <div class="nav-right">
-      <nav class="nav-links" id="navLinks" aria-label="Main">
-        <a href="../#how-it-works">How It Works</a>
-        <a href="../#routes">Popular Routes</a>
-        <a href="../#reviews">Reviews</a>
-      </nav>
-      <a href="tel:${CALL}" class="btn-cta small">${ICON_PHONE} Call Now</a>
-    </div>
-  </div>
-</header>
-
-<main>
-<section class="page-hero on-dark">
+  return shell({ title, desc, slug: r.slug, ld: [faqLd], main: `<section class="page-hero on-dark">
   <div class="wrap">
     <p class="crumbs"><a href="../">Home</a> / <a href="../#routes">Popular Routes</a> / California to ${esc(r.state)}</p>
     <div class="eyebrow">State-to-State Moving</div>
@@ -250,20 +202,75 @@ function page(r) {
     <p class="alt">Prefer to text? <a href="sms:${PHONE}">Text Derek</a> or <a href="../#quote">fill out the quote form</a>.</p>
   </div>
 </section>
-</main>
+` });
+}
+
+// Shared page frame: head, header, footer and mobile call bar
+function shell({ title, desc, slug, ld, main }) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${SITE}/${slug}/">
+<meta name="theme-color" content="#4A1017">
+<link rel="icon" type="image/png" href="../logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Premier Moving Co.">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:image" content="${SITE}/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+${ld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n')}
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a href="tel:${CALL}" class="topbar-link topbar-phone">${ICON_PHONE}<span>${CALL}</span><span class="nav-quote">&ldquo;Speak with Derek today!&rdquo;</span></a>
+      <a href="mailto:pmovingco@gmail.com" class="topbar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 6l8 7 8-7"/></svg><span>pmovingco@gmail.com</span></a>
+    </div>
+  </div>
+  <div class="nav-row">
+    <a href="../" class="logo"><img src="../logo.png" width="284" height="284" alt="" class="logo-img"><span class="logo-text">PREMIER <span>MOVING CO.</span></span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="nav-right">
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a href="../#how-it-works">How It Works</a>
+        <a href="../#routes">Popular Routes</a>
+        <a href="../southern-california-local-movers/">Local Moves</a>
+        <a href="../#reviews">Reviews</a>
+      </nav>
+      <a href="tel:${CALL}" class="btn-cta small">${ICON_PHONE} Call Now</a>
+    </div>
+  </div>
+</header>
+
+<main>
+${main}</main>
 
 <footer>
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
         <img src="../logo.png" width="284" height="284" alt="" loading="lazy">
-        <div>Premier Moving Co.<small>State-to-state moves anywhere in the country</small></div>
+        <div>Premier Moving Co.<small>Local Southern California moves and state-to-state moves anywhere in the country</small></div>
       </div>
       <div class="footer-col">
         <h3>Explore</h3>
         <ul>
           <li><a href="../#how-it-works">How It Works</a></li>
           <li><a href="../#routes">Popular Routes</a></li>
+          <li><a href="../southern-california-local-movers/">Local Moves</a></li>
           <li><a href="../#reviews">Reviews</a></li>
         </ul>
       </div>
@@ -308,6 +315,119 @@ function page(r) {
 `;
 }
 
+// Southern California local moving page
+const LOCAL_SLUG = 'southern-california-local-movers';
+const AREAS = [
+  ['Los Angeles County', 'Los Angeles, Long Beach, Pasadena, Pomona, Santa Clarita'],
+  ['Orange County', 'Anaheim, Irvine, Santa Ana, Huntington Beach, Fullerton'],
+  ['Riverside County', 'Riverside, Corona, Eastvale, Temecula, Murrieta'],
+  ['San Bernardino County', 'Rancho Cucamonga, Ontario, Fontana, Upland, Redlands'],
+  ['San Diego County', 'San Diego, Oceanside, Escondido, Carlsbad, Chula Vista'],
+  ['Ventura County', 'Ventura, Oxnard, Thousand Oaks, Simi Valley, Camarillo'],
+];
+const LOCAL_SERVICES = ['Home &amp; apartment moves', 'Loading &amp; unloading help', 'Rental trucks, PODS &amp; containers', 'Furniture wrapped &amp; protected', 'Reliable, on-time crews', 'One point of contact'];
+
+function localPage() {
+  const title = 'Southern California Local Movers | Premier Moving Co.';
+  const desc = 'Local movers across Southern California: home and apartment moves plus loading and unloading help. Family-owned Premier Moving Co. Call Derek for your quote today.';
+  const callBtn = `<a href="tel:${CALL}" class="btn-cta">${ICON_PHONE} Call Derek for Your Quote Today</a>`;
+  const faqs = [
+    ['Do you do local moves in Southern California?', 'Yes. We handle local moves anywhere in Southern California, from Los Angeles and Orange County to the Inland Empire, San Diego and Ventura County.'],
+    ['Can you just load or unload my rental truck or container?', 'Yes. If you already have a rental truck, PODS or storage container, our crew can load it, unload it, or both. Call Derek to set it up.'],
+    ['How much does a local move cost?', 'It depends on the size of your home, how many movers you need and how long the job takes. Call Derek for your free, no-pressure quote today.'],
+    ['How soon can you move me?', 'Call as early as you can, especially for weekends and the end of the month. When our schedule allows, we can often help on short notice too.'],
+  ];
+  const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+  const bizLd = { '@context': 'https://schema.org', '@type': 'MovingCompany', name: 'Premier Moving Co.', url: `${SITE}/${LOCAL_SLUG}/`, telephone: `+1-${CALL}`, email: 'pmovingco@gmail.com', image: `${SITE}/logo.png`,
+    areaServed: AREAS.map(([county]) => ({ '@type': 'AdministrativeArea', name: `${county}, CA` })) };
+  return shell({ title, desc, slug: LOCAL_SLUG, ld: [bizLd, faqLd], main: `<section class="page-hero on-dark">
+  <div class="wrap">
+    <p class="crumbs"><a href="../">Home</a> / Local Moves</p>
+    <div class="eyebrow">Southern California Local Moving</div>
+    <h1>Local Movers in Southern California</h1>
+    <p class="lead">Moving across town or across the county? Premier Moving Co. is a family-owned mover handling local moves all over Southern California, from a full home move to just loading or unloading your truck.</p>
+    <div class="actions">
+      ${callBtn}
+      <a href="sms:${PHONE}" class="text-link">Or text Derek at ${PHONE}</a>
+    </div>
+  </div>
+</section>
+
+<section class="route-body">
+  <div class="wrap split">
+    <div>
+      <h2>Where we move locally</h2>
+      <table class="city-table">
+        <thead><tr><th scope="col">County</th><th scope="col">Including</th></tr></thead>
+        <tbody>
+          ${AREAS.map(([c, list]) => `<tr><td>${esc(c)}</td><td>${esc(list)}</td></tr>`).join('\n          ')}
+        </tbody>
+      </table>
+      <p class="small-note">Don't see your city? If it's in Southern California, we can help. Just ask.</p>
+    </div>
+    <div>
+      <h2>Local moves made simple</h2>
+      <ul class="tips">
+        <li><b>Full local moves</b><span>We load your home, wrap and protect your furniture, and unload and place everything at your new place.</span></li>
+        <li><b>Loading &amp; unloading help</b><span>Already have a rental truck, PODS or storage container? Our crew can load it, unload it, or both.</span></li>
+        <li><b>One call gets it booked</b><span>Tell Derek where you're moving from and to, and he'll give you a clear, no-pressure quote.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="service on-dark">
+  <div class="wrap oos-grid">
+    <div>
+      <div class="eyebrow">What We Do</div>
+      <h2>Your local move, handled with care</h2>
+      <ul class="check-list">
+        ${LOCAL_SERVICES.map(s => `<li>${ICON_CHECK}${s}</li>`).join('\n        ')}
+      </ul>
+    </div>
+    <div class="route-card">
+      <div class="eyebrow">How It Works</div>
+      <ol class="route-line">
+        <li class="route-stop"><div class="rlabel">Step 1</div><div class="rplace">Call Derek</div><p class="rdesc">Tell us your addresses, home size and moving date</p></li>
+        <li class="route-stop"><div class="rlabel">Step 2</div><div class="rplace">Get Your Quote</div><p class="rdesc">A clear, no-pressure price for your move</p></li>
+        <li class="route-stop end"><div class="rlabel">Step 3</div><div class="rplace">Moving Day</div><p class="rdesc">Our crew loads, moves and unloads with care</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Questions</div>
+      <h2>Local moving: common questions</h2>
+    </div>
+    <div class="faq-list">
+      ${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n      ')}
+    </div>
+    <div class="sec-head" style="margin:56px auto 18px">
+      <h2 style="font-size:1.4rem">Moving out of state instead?</h2>
+    </div>
+    <div class="more-routes">
+        ${ROUTES.map(o => `<a href="../${o.slug}/">California to ${esc(o.state)}</a>`).join('\n        ')}
+    </div>
+  </div>
+</section>
+
+<section class="final-cta on-dark" aria-labelledby="finalCtaTitle">
+  <div class="wrap">
+    <h2 id="finalCtaTitle">Moving Locally? Call Derek for Your Quote Today.</h2>
+    <p>Free, no-pressure quotes for local moves anywhere in Southern California.</p>
+    ${callBtn}
+    <p class="alt">Prefer to text? <a href="sms:${PHONE}">Text Derek</a> or <a href="../#quote">fill out the quote form</a>.</p>
+  </div>
+</section>
+` });
+}
+
+fs.mkdirSync(LOCAL_SLUG, { recursive: true });
+fs.writeFileSync(`${LOCAL_SLUG}/index.html`, localPage());
+
 // Route pages
 for (const r of ROUTES) {
   fs.mkdirSync(r.slug, { recursive: true });
@@ -331,8 +451,8 @@ fs.writeFileSync('index.html', home.slice(0, a + start.length) + '\n' + cards + 
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['', ...ROUTES.map(r => r.slug + '/')].map(p => `  <url><loc>${SITE}/${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+${['', LOCAL_SLUG + '/', ...ROUTES.map(r => r.slug + '/')].map(p => `  <url><loc>${SITE}/${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
 </urlset>
 `);
 fs.writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
-console.log(`Built ${ROUTES.length} route pages, home page cards, sitemap.xml and robots.txt.`);
+console.log(`Built the local moving page, ${ROUTES.length} route pages, home page cards, sitemap.xml and robots.txt.`);

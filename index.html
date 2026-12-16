@@ -46,6 +46,7 @@
       <nav class="nav-links" id="navLinks" aria-label="Main">
         <a href="#how-it-works">How It Works</a>
         <a href="#routes">Popular Routes</a>
+        <a href="southern-california-local-movers/">Local Moves</a>
         <a href="#reviews">Reviews</a>
       </nav>
       <a href="tel:909-362-1291" class="btn-cta small">
@@ -147,6 +148,55 @@
     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17V7a1 1 0 0 1 1-1h9v11"/><path d="M13 10h4l4 4v3h-2"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>Long-distance specialists</li>
   </ul>
 </div>
+
+<!-- ================= LOCAL MOVES ================= -->
+<section class="local-band" id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Local Moving</div>
+      <h2>Moving Locally in Southern California?</h2>
+      <p>We also handle local moves all over Southern California, from a full home move to just loading or unloading your rental truck or container.</p>
+    </div>
+    <div class="local-actions">
+      <a href="tel:909-362-1291" class="btn-cta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.81.35 1.6.68 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.74-1.25a2 2 0 0 1 2.11-.45c.74.33 1.53.56 2.34.68A2 2 0 0 1 22 16.92z"/></svg>
+        Call Derek for Your Quote Today
+      </a>
+      <a href="southern-california-local-movers/" class="local-link">See our local moving services &rarr;</a>
+    </div>
+
+    <!-- Small quote form: FormSubmit emails each lead to the address in the action URL -->
+    <form class="local-form" id="localQuote" action="https://formsubmit.co/pmovingco@gmail.com" method="POST">
+      <p class="local-form-title">Or send us your move and Derek will call you back:</p>
+      <input type="hidden" name="_subject" value="New LOCAL moving quote request">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" id="localNext" value="https://premiermovingusa.com/?sent=1#local">
+      <input type="hidden" name="Type of move" value="Local (Southern California)">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="local-form-grid">
+        <div class="form-field">
+          <label for="lFrom">Moving from</label>
+          <input id="lFrom" name="Moving from" type="text" placeholder="City" autocomplete="address-level2" required>
+        </div>
+        <div class="form-field">
+          <label for="lTo">Moving to</label>
+          <input id="lTo" name="Moving to" type="text" placeholder="City" required>
+        </div>
+        <div class="form-field">
+          <label for="lName">Your name</label>
+          <input id="lName" name="Name" type="text" autocomplete="name" required>
+        </div>
+        <div class="form-field">
+          <label for="lPhone">Phone number</label>
+          <input id="lPhone" name="Phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(555) 555-5555" required>
+        </div>
+        <button type="submit" class="btn-cta" id="localSubmit">Get My Quote</button>
+      </div>
+      <p class="form-note">By sending this, you agree that we may call or text you about your quote.</p>
+      <p class="form-status" id="localStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
 
 <!-- ================= HOW IT WORKS ================= -->
 <section class="how on-dark" id="how-it-works">
@@ -402,13 +452,14 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <img src="logo.png" width="284" height="284" alt="" loading="lazy">
-        <div>Premier Moving Co.<small>State-to-state moves anywhere in the country</small></div>
+        <div>Premier Moving Co.<small>Local Southern California moves and state-to-state moves anywhere in the country</small></div>
       </div>
       <div class="footer-col">
         <h3>Explore</h3>
         <ul>
           <li><a href="#how-it-works">How It Works</a></li>
           <li><a href="#routes">Popular Routes</a></li>
+          <li><a href="southern-california-local-movers/">Local Moves</a></li>
           <li><a href="#reviews">Reviews</a></li>
         </ul>
       </div>
@@ -468,55 +519,61 @@
     var d = new Date();
     document.getElementById('qDate').min = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
-    // Quote form: send through FormSubmit without leaving the page.
+    // Quote forms: send through FormSubmit without leaving the page.
     // FormSubmit can take 20-30 seconds to answer, so wait up to a minute.
     // If the quick way fails, send the form the regular way instead; FormSubmit then returns here with ?sent=1.
-    var form = document.getElementById('quote');
-    var button = document.getElementById('quoteSubmit');
-    var status = document.getElementById('quoteStatus');
     var THANKS = 'Thank you! Your request was sent. Derek will be in touch soon.';
-    document.getElementById('quoteNext').value = location.origin + location.pathname + '?sent=1#quote';
-    if(/[?&]sent=1\b/.test(location.search)){
-      status.className = 'form-status ok';
-      status.textContent = THANKS;
-      history.replaceState(null, '', location.pathname + '#quote');
-    }
-    function sendTheRegularWay(){
-      status.className = 'form-status';
-      status.textContent = 'Still sending, one moment...';
-      HTMLFormElement.prototype.submit.call(form);
-    }
-    form.addEventListener('submit', async function(e){
-      e.preventDefault();
-      if(button.disabled) return;
-      button.disabled = true;
-      button.textContent = 'Sending...';
-      status.className = 'form-status';
-      status.textContent = 'Sending your request. This can take up to 30 seconds, please keep this page open.';
-      var answer = null;
-      try{
-        var res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-          method:'POST', headers:{ Accept:'application/json' }, body:new FormData(form),
-          signal: AbortSignal.timeout ? AbortSignal.timeout(60000) : undefined
-        });
-        answer = await res.json();
-      }catch(err){
-        // No answer at all (slow service, blocked request or dropped connection): try the regular way
-        console.error('Quote form:', err);
-        return sendTheRegularWay();
-      }
-      if(String(answer.success) === 'true'){
-        form.reset();
+    var justSent = /[?&]sent=1\b/.test(location.search);
+    function setUpQuoteForm(formId, buttonId, statusId, nextId, anchor){
+      var form = document.getElementById(formId);
+      var button = document.getElementById(buttonId);
+      var status = document.getElementById(statusId);
+      var label = button.textContent;
+      document.getElementById(nextId).value = location.origin + location.pathname + '?sent=1#' + anchor;
+      if(justSent && location.hash === '#' + anchor){
         status.className = 'form-status ok';
         status.textContent = THANKS;
-      }else{
-        console.error('Quote form:', answer.message);
-        status.className = 'form-status error';
-        status.innerHTML = 'Sorry, that didn\'t send. Please call or text Derek at <a href="tel:909-362-1291">909-362-1291</a>.';
+        history.replaceState(null, '', location.pathname + '#' + anchor);
       }
-      button.disabled = false;
-      button.textContent = 'Get My Free Quote';
-    });
+      function sendTheRegularWay(){
+        status.className = 'form-status';
+        status.textContent = 'Still sending, one moment...';
+        HTMLFormElement.prototype.submit.call(form);
+      }
+      form.addEventListener('submit', async function(e){
+        e.preventDefault();
+        if(button.disabled) return;
+        button.disabled = true;
+        button.textContent = 'Sending...';
+        status.className = 'form-status';
+        status.textContent = 'Sending your request. This can take up to 30 seconds, please keep this page open.';
+        var answer = null;
+        try{
+          var res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+            method:'POST', headers:{ Accept:'application/json' }, body:new FormData(form),
+            signal: AbortSignal.timeout ? AbortSignal.timeout(60000) : undefined
+          });
+          answer = await res.json();
+        }catch(err){
+          // No answer at all (slow service, blocked request or dropped connection): try the regular way
+          console.error('Quote form:', err);
+          return sendTheRegularWay();
+        }
+        if(String(answer.success) === 'true'){
+          form.reset();
+          status.className = 'form-status ok';
+          status.textContent = THANKS;
+        }else{
+          console.error('Quote form:', answer.message);
+          status.className = 'form-status error';
+          status.innerHTML = 'Sorry, that didn\'t send. Please call or text Derek at <a href="tel:909-362-1291">909-362-1291</a>.';
+        }
+        button.disabled = false;
+        button.textContent = label;
+      });
+    }
+    setUpQuoteForm('quote', 'quoteSubmit', 'quoteStatus', 'quoteNext', 'quote');
+    setUpQuoteForm('localQuote', 'localSubmit', 'localStatus', 'localNext', 'local');
 
     // Gallery: tap a photo to see it larger
     var lightbox = document.getElementById('lightbox');
