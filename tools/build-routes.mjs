@@ -340,12 +340,12 @@ function localPage() {
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
   const bizLd = { '@context': 'https://schema.org', '@type': 'MovingCompany', name: 'Premier Moving Co.', url: `${SITE}/${LOCAL_SLUG}/`, telephone: `+1-${CALL}`, email: 'pmovingco@gmail.com', image: `${SITE}/logo.png`,
     areaServed: AREAS.map(([county]) => ({ '@type': 'AdministrativeArea', name: `${county}, CA` })) };
-  return shell({ title, desc, slug: LOCAL_SLUG, ld: [bizLd, faqLd], main: `<section class="page-hero on-dark">
+  return shell({ title, desc, slug: LOCAL_SLUG, ld: [bizLd, faqLd], main: `<section class="page-hero page-hero-compact on-dark">
   <div class="wrap">
     <p class="crumbs"><a href="../">Home</a> / Local Moves</p>
     <div class="eyebrow">Southern California Local Moving</div>
     <h1>Local Movers in Southern California</h1>
-    <p class="lead">Moving across town or across the county? Premier Moving Co. is a family-owned mover handling local moves all over Southern California, from a full home move to just loading or unloading your truck.</p>
+    <p class="lead">Family-owned movers for full local moves, or just loading and unloading your truck.</p>
     <div class="actions">
       ${callBtn}
       <a href="#book" class="text-link">Or book online in 2 minutes</a>
@@ -355,10 +355,11 @@ function localPage() {
 
 <section class="local-band" id="book">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Book Online</div>
-      <h2>Book Local Moving Help</h2>
-      <p>Pick what you need, choose your date, and Derek will call or text you to confirm your booking.</p>
+    <div class="local-head">
+      <div class="local-head-text">
+        <h2>Book Local Moving Help</h2>
+        <p>Pick a service and a date. Derek will call or text to confirm.</p>
+      </div>
     </div>
     <!-- Step-by-step booking form, built by local-booking.js (hourly rates are set at the top of that file) -->
     <div data-local-booking></div>

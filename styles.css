@@ -420,3 +420,31 @@ footer{ background:var(--maroon); color:var(--on-dark-muted); padding:44px 0 32p
   .hero .quote-form .form-field input, .hero .quote-form .form-field select{ min-height:44px; font-size:1rem; }
 }
 @media (max-width:560px){ .hero .quote-form{ max-width:none; padding:18px 16px 16px; } }
+
+/* Compact local moving headers: text on the left, buttons on the right, lined up with the booking form */
+.local-band{ padding:52px 0 60px; }
+.local-head{ max-width:860px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:16px 32px; }
+.local-head h2{ font-size:1.55rem; line-height:1.25; margin-top:4px; text-wrap:balance; }
+.local-head p{ color:var(--muted); font-size:0.98rem; margin-top:6px; }
+.local-head .local-actions{ flex:none; flex-direction:column; align-items:center; gap:10px; margin-top:0; }
+.local-head .btn-cta{ min-height:46px; padding:11px 20px; font-size:0.95rem; white-space:nowrap; }
+.local-head .local-link{ font-size:0.9rem; }
+.local-band .lb{ margin-top:22px; }
+.page-hero-compact{ padding:30px 0 34px; }
+.page-hero-compact h1{ font-size:2rem; margin:6px 0 8px; }
+.page-hero-compact .lead{ font-size:1.02rem; margin-bottom:18px; }
+@media (max-width:760px){
+  .local-band{ padding:36px 0 44px; }
+  .local-head{ flex-direction:column; align-items:stretch; text-align:center; gap:14px; }
+  .local-head h2{ font-size:1.35rem; }
+  .local-band .lb{ margin-top:18px; }
+  .page-hero-compact{ padding:22px 0 26px; }
+  .page-hero-compact h1{ font-size:1.6rem; }
+}
+.local-head p{ text-wrap:balance; }
+@media (max-width:760px){
+  .page-hero-compact .btn-cta{ width:100%; padding-left:14px; padding-right:14px; }
+  .lb-rates{ grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:18px; }
+  .lb-rates li{ padding:10px 8px; }
+  .lb-rates b{ display:block; font-size:1.35rem; line-height:1.2; }
+}
