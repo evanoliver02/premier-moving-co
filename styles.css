@@ -403,3 +403,20 @@ footer{ background:var(--maroon); color:var(--on-dark-muted); padding:44px 0 32p
 .lb [hidden]{ display:none !important; }
 .lb{ scroll-margin-top:calc(var(--header-h) + 12px); }
 .lb-rates li{ display:flex; flex-direction:column; justify-content:center; }
+
+/* Compact quote form in the home page hero */
+.hero .quote-form{ width:100%; max-width:430px; justify-self:end; padding:22px 22px 18px; border-radius:14px; }
+.hero .quote-form h2{ font-size:1.25rem; }
+.hero .quote-form .form-intro{ margin:4px 0 14px; font-size:0.9rem; }
+.hero .quote-form .form-grid{ grid-template-columns:1fr 1fr; gap:10px 12px; margin-bottom:14px; }
+.hero .quote-form .form-field{ gap:4px; justify-content:flex-end; }
+.hero .quote-form .form-field label{ font-size:0.78rem; }
+.hero .quote-form .form-field input, .hero .quote-form .form-field select{ min-height:42px; padding:8px 10px; font-size:0.92rem; }
+.hero .quote-form .btn-cta{ min-height:48px; font-size:1rem; }
+.hero .quote-form .form-note{ margin-top:10px; font-size:0.74rem; }
+@media (max-width:900px){
+  .hero .quote-form{ justify-self:center; }
+  /* 16px text stops iPhones from zooming in when a field is tapped */
+  .hero .quote-form .form-field input, .hero .quote-form .form-field select{ min-height:44px; font-size:1rem; }
+}
+@media (max-width:560px){ .hero .quote-form{ max-width:none; padding:18px 16px 16px; } }
