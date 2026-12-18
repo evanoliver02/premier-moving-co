@@ -448,3 +448,5 @@ footer{ background:var(--maroon); color:var(--on-dark-muted); padding:44px 0 32p
   .lb-rates li{ padding:10px 8px; }
   .lb-rates b{ display:block; font-size:1.35rem; line-height:1.2; }
 }
+.form-status .text-backup{ display:flex; margin:12px 0 8px; width:100%; text-decoration:none; }
+.form-status span{ font-weight:400; }

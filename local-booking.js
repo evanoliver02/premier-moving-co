@@ -16,6 +16,18 @@ var LOCAL_BOOKING = {
   PHONE: '909-362-1291'
 };
 
+// Backup when the email service fails: a button that texts Derek with everything the customer filled in
+function showTextBackup(form, status) {
+  var lines = ['Hi Derek, I filled out your website form:'];
+  new FormData(form).forEach(function (v, k) {
+    if (k.charAt(0) !== '_' && k !== 'Price estimate shown' && String(v).trim()) lines.push(k + ': ' + v);
+  });
+  status.className = 'form-status error';
+  status.innerHTML = 'Our email is running slow right now. Tap below to text your request to Derek instead. Your details are already filled in.' +
+    '<a class="btn-cta text-backup">Text My Request to Derek</a><span>Or call <a href="tel:' + LOCAL_BOOKING.PHONE + '">' + LOCAL_BOOKING.PHONE + '</a></span>';
+  status.querySelector('.text-backup').href = 'sms:' + LOCAL_BOOKING.PHONE + '?&body=' + encodeURIComponent(lines.join('\n'));
+}
+
 (function () {
   var C = LOCAL_BOOKING;
   var SERVICES = [
@@ -164,7 +176,7 @@ var LOCAL_BOOKING = {
       history.replaceState(null, '', location.pathname + '#' + anchor);
     }
 
-    // Send through FormSubmit without leaving the page; if that gets no answer, send the regular way
+    // Send through FormSubmit without leaving the page; if it fails or takes too long, offer a text to Derek
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
       if (submit.disabled || !stepOk(at)) return;
@@ -175,13 +187,12 @@ var LOCAL_BOOKING = {
       try {
         var res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
           method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form),
-          signal: AbortSignal.timeout ? AbortSignal.timeout(60000) : undefined
+          signal: AbortSignal.timeout ? AbortSignal.timeout(35000) : undefined
         });
         answer = await res.json();
       } catch (err) {
         console.error('Booking form:', err);
-        status.textContent = 'Still sending, one moment...';
-        return HTMLFormElement.prototype.submit.call(form);
+        answer = { success: false, message: 'no answer' };
       }
       if (String(answer.success) === 'true') {
         form.reset(); steps.forEach(function (s) { s.hidden = true; });
@@ -190,8 +201,7 @@ var LOCAL_BOOKING = {
         status.textContent = 'Thank you! Your booking request was sent. Derek will call or text you soon to confirm.';
       } else {
         console.error('Booking form:', answer.message);
-        status.className = 'form-status error';
-        status.innerHTML = 'Sorry, that didn\'t send. Please call or text Derek at <a href="tel:' + C.PHONE + '">' + C.PHONE + '</a>.';
+        showTextBackup(form, status);
         submit.disabled = false; submit.textContent = 'Request My Booking';
       }
     });

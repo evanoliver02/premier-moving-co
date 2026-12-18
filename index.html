@@ -495,8 +495,8 @@
     document.getElementById('qDate').min = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
     // Quote forms: send through FormSubmit without leaving the page.
-    // FormSubmit can take 20-30 seconds to answer, so wait up to a minute.
-    // If the quick way fails, send the form the regular way instead; FormSubmit then returns here with ?sent=1.
+    // FormSubmit can take 20-30 seconds to answer, so wait up to 35 seconds.
+    // If it fails or takes too long, showTextBackup (in local-booking.js) offers a text to Derek instead.
     var THANKS = 'Thank you! Your request was sent. Derek will be in touch soon.';
     var justSent = /[?&]sent=1\b/.test(location.search);
     function setUpQuoteForm(formId, buttonId, statusId, nextId, anchor){
@@ -510,11 +510,6 @@
         status.textContent = THANKS;
         history.replaceState(null, '', location.pathname + '#' + anchor);
       }
-      function sendTheRegularWay(){
-        status.className = 'form-status';
-        status.textContent = 'Still sending, one moment...';
-        HTMLFormElement.prototype.submit.call(form);
-      }
       form.addEventListener('submit', async function(e){
         e.preventDefault();
         if(button.disabled) return;
@@ -526,13 +521,13 @@
         try{
           var res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
             method:'POST', headers:{ Accept:'application/json' }, body:new FormData(form),
-            signal: AbortSignal.timeout ? AbortSignal.timeout(60000) : undefined
+            signal: AbortSignal.timeout ? AbortSignal.timeout(35000) : undefined
           });
           answer = await res.json();
         }catch(err){
-          // No answer at all (slow service, blocked request or dropped connection): try the regular way
+          // No answer at all (slow service, blocked request or dropped connection)
           console.error('Quote form:', err);
-          return sendTheRegularWay();
+          answer = { success: false, message: 'no answer' };
         }
         if(String(answer.success) === 'true'){
           form.reset();
@@ -540,8 +535,7 @@
           status.textContent = THANKS;
         }else{
           console.error('Quote form:', answer.message);
-          status.className = 'form-status error';
-          status.innerHTML = 'Sorry, that didn\'t send. Please call or text Derek at <a href="tel:909-362-1291">909-362-1291</a>.';
+          showTextBackup(form, status);
         }
         button.disabled = false;
         button.textContent = label;
