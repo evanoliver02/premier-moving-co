@@ -13,8 +13,32 @@ var LOCAL_BOOKING = {
   MIN_HOURS: 2,                // shortest job you book
   TRUCK_FEE: 0,                // extra charge when the customer books your truck (0 = no extra / not shown)
   EMAIL: 'pmovingco@gmail.com',
-  PHONE: '909-362-1291'
+  PHONE: '909-362-1291',
+  WEB3_KEY: 'a190236a-e89e-453d-bc57-84dc058930ee'                 // Web3Forms access key (public, safe to have here). Empty = use FormSubmit
 };
+
+// Emails a form to us and returns true only if the service confirms it. Used by both forms on the site.
+async function sendLead(form) {
+  var data = new FormData(form), url = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), wait = 35000;
+  if (LOCAL_BOOKING.WEB3_KEY) {
+    var mail = new FormData();
+    mail.append('access_key', LOCAL_BOOKING.WEB3_KEY);
+    mail.append('subject', data.get('_subject'));
+    mail.append('from_name', 'Premier Moving website');
+    if (data.get('Email')) mail.append('replyto', data.get('Email'));
+    if (data.get('_honey')) mail.append('botcheck', 'on');
+    data.forEach(function (v, k) { if (k.charAt(0) !== '_' && String(v).trim()) mail.append(k, v); });
+    data = mail; url = 'https://api.web3forms.com/submit'; wait = 20000;
+  }
+  try {
+    var res = await fetch(url, { method: 'POST', headers: { Accept: 'application/json' }, body: data,
+      signal: AbortSignal.timeout ? AbortSignal.timeout(wait) : undefined });
+    var answer = await res.json();
+    if (String(answer.success) === 'true') return true;
+    console.error('Form email:', answer.message);
+  } catch (err) { console.error('Form email:', err); }
+  return false;
+}
 
 // Backup when the email service fails: a button that texts Derek with everything the customer filled in
 function showTextBackup(form, status) {
@@ -182,25 +206,13 @@ function showTextBackup(form, status) {
       if (submit.disabled || !stepOk(at)) return;
       submit.disabled = true; submit.textContent = 'Sending...';
       status.className = 'form-status';
-      status.textContent = 'Sending your request. This can take up to 30 seconds, please keep this page open.';
-      var answer = null;
-      try {
-        var res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-          method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form),
-          signal: AbortSignal.timeout ? AbortSignal.timeout(35000) : undefined
-        });
-        answer = await res.json();
-      } catch (err) {
-        console.error('Booking form:', err);
-        answer = { success: false, message: 'no answer' };
-      }
-      if (String(answer.success) === 'true') {
+      status.textContent = 'Sending your request. Please keep this page open.';
+      if (await sendLead(form)) {
         form.reset(); steps.forEach(function (s) { s.hidden = true; });
         form.querySelector('.lb-progress').hidden = true; back.hidden = true; submit.hidden = true;
         status.className = 'form-status ok';
         status.textContent = 'Thank you! Your booking request was sent. Derek will call or text you soon to confirm.';
       } else {
-        console.error('Booking form:', answer.message);
         showTextBackup(form, status);
         submit.disabled = false; submit.textContent = 'Request My Booking';
       }

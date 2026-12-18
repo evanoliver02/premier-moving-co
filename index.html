@@ -494,9 +494,7 @@
     var d = new Date();
     document.getElementById('qDate').min = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
-    // Quote forms: send through FormSubmit without leaving the page.
-    // FormSubmit can take 20-30 seconds to answer, so wait up to 35 seconds.
-    // If it fails or takes too long, showTextBackup (in local-booking.js) offers a text to Derek instead.
+    // Quote form: sendLead and showTextBackup are in local-booking.js, shared with the booking form.
     var THANKS = 'Thank you! Your request was sent. Derek will be in touch soon.';
     var justSent = /[?&]sent=1\b/.test(location.search);
     function setUpQuoteForm(formId, buttonId, statusId, nextId, anchor){
@@ -516,25 +514,12 @@
         button.disabled = true;
         button.textContent = 'Sending...';
         status.className = 'form-status';
-        status.textContent = 'Sending your request. This can take up to 30 seconds, please keep this page open.';
-        var answer = null;
-        try{
-          var res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-            method:'POST', headers:{ Accept:'application/json' }, body:new FormData(form),
-            signal: AbortSignal.timeout ? AbortSignal.timeout(35000) : undefined
-          });
-          answer = await res.json();
-        }catch(err){
-          // No answer at all (slow service, blocked request or dropped connection)
-          console.error('Quote form:', err);
-          answer = { success: false, message: 'no answer' };
-        }
-        if(String(answer.success) === 'true'){
+        status.textContent = 'Sending your request. Please keep this page open.';
+        if(await sendLead(form)){
           form.reset();
           status.className = 'form-status ok';
           status.textContent = THANKS;
         }else{
-          console.error('Quote form:', answer.message);
           showTextBackup(form, status);
         }
         button.disabled = false;
