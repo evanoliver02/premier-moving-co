@@ -242,8 +242,8 @@
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">Local Moving</div>
-      <h2>Moving Locally in Southern California?</h2>
-      <p>We also handle local moves all over Southern California, from a full home move to just loading or unloading your rental truck or container.</p>
+      <h2>Book Local Moving Help in Southern California</h2>
+      <p>Need help loading or unloading a rental truck, PODS or container, or a full local move with our truck? Pick what you need, choose your date, and Derek will confirm your booking.</p>
     </div>
     <div class="local-actions">
       <a href="tel:909-362-1291" class="btn-cta">
@@ -253,36 +253,9 @@
       <a href="southern-california-local-movers/" class="local-link">See our local moving services &rarr;</a>
     </div>
 
-    <!-- Small quote form: FormSubmit emails each lead to the address in the action URL -->
-    <form class="local-form" id="localQuote" action="https://formsubmit.co/pmovingco@gmail.com" method="POST">
-      <p class="local-form-title">Or send us your move and Derek will call you back:</p>
-      <input type="hidden" name="_subject" value="New LOCAL moving quote request">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" id="localNext" value="https://premiermovingusa.com/?sent=1#local">
-      <input type="hidden" name="Type of move" value="Local (Southern California)">
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="local-form-grid">
-        <div class="form-field">
-          <label for="lFrom">Moving from</label>
-          <input id="lFrom" name="Moving from" type="text" placeholder="City" autocomplete="address-level2" required>
-        </div>
-        <div class="form-field">
-          <label for="lTo">Moving to</label>
-          <input id="lTo" name="Moving to" type="text" placeholder="City" required>
-        </div>
-        <div class="form-field">
-          <label for="lName">Your name</label>
-          <input id="lName" name="Name" type="text" autocomplete="name" required>
-        </div>
-        <div class="form-field">
-          <label for="lPhone">Phone number</label>
-          <input id="lPhone" name="Phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(555) 555-5555" required>
-        </div>
-        <button type="submit" class="btn-cta" id="localSubmit">Get My Quote</button>
-      </div>
-      <p class="form-note">By sending this, you agree that we may call or text you about your quote.</p>
-      <p class="form-status" id="localStatus" role="status" aria-live="polite"></p>
-    </form>
+    <!-- Step-by-step booking form, built by local-booking.js (hourly rates are set at the top of that file) -->
+    <div data-local-booking></div>
+    <noscript><p class="routes-note">Call or text Derek at <a href="tel:909-362-1291">909-362-1291</a> to book local moving help.</p></noscript>
   </div>
 </section>
 
@@ -573,7 +546,6 @@
       });
     }
     setUpQuoteForm('quote', 'quoteSubmit', 'quoteStatus', 'quoteNext', 'quote');
-    setUpQuoteForm('localQuote', 'localSubmit', 'localStatus', 'localNext', 'local');
 
     // Gallery: tap a photo to see it larger
     var lightbox = document.getElementById('lightbox');
@@ -605,6 +577,7 @@
     document.getElementById('yr').textContent = new Date().getFullYear();
   })();
 </script>
+<script src="local-booking.js" defer></script>
 
 </body>
 </html>

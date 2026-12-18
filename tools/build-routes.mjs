@@ -348,10 +348,24 @@ function localPage() {
     <p class="lead">Moving across town or across the county? Premier Moving Co. is a family-owned mover handling local moves all over Southern California, from a full home move to just loading or unloading your truck.</p>
     <div class="actions">
       ${callBtn}
-      <a href="sms:${PHONE}" class="text-link">Or text Derek at ${PHONE}</a>
+      <a href="#book" class="text-link">Or book online in 2 minutes</a>
     </div>
   </div>
 </section>
+
+<section class="local-band" id="book">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Book Online</div>
+      <h2>Book Local Moving Help</h2>
+      <p>Pick what you need, choose your date, and Derek will call or text you to confirm your booking.</p>
+    </div>
+    <!-- Step-by-step booking form, built by local-booking.js (hourly rates are set at the top of that file) -->
+    <div data-local-booking></div>
+    <noscript><p class="routes-note">Call or text Derek at <a href="tel:${CALL}">${CALL}</a> to book local moving help.</p></noscript>
+  </div>
+</section>
+<script src="../local-booking.js" defer></script>
 
 <section class="route-body">
   <div class="wrap split">
