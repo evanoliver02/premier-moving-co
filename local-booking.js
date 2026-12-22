@@ -19,7 +19,11 @@ var LOCAL_BOOKING = {
 
 // Emails a form to us and returns true only if the service confirms it. Used by both forms on the site.
 async function sendLead(form) {
-  var data = new FormData(form), url = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), wait = 35000;
+  var data = new FormData(form);
+  // Client came from a Realtor Rewards QR code: tag the request with the agent
+  var ref = form.id !== 'rewardsForm' && window.REFERRAL && REFERRAL.current();
+  if (ref) { data.set('Referred by agent', ref.agent || '(name not given)'); data.set('Referral code', ref.code); data.set('_subject', data.get('_subject') + ' (Realtor referral: ' + (ref.agent || ref.code) + ')'); }
+  var url = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), wait = 35000;
   if (LOCAL_BOOKING.WEB3_KEY) {
     var mail = new FormData();
     mail.append('access_key', LOCAL_BOOKING.WEB3_KEY);
@@ -46,6 +50,8 @@ function showTextBackup(form, status) {
   new FormData(form).forEach(function (v, k) {
     if (k.charAt(0) !== '_' && k !== 'Price estimate shown' && String(v).trim()) lines.push(k + ': ' + v);
   });
+  var ref = form.id !== 'rewardsForm' && window.REFERRAL && REFERRAL.current();
+  if (ref) lines.push('Referred by agent: ' + (ref.agent || ref.code) + ' (code ' + ref.code + ')');
   status.className = 'form-status error';
   status.innerHTML = 'Our email is running slow right now. Tap below to text your request to Derek instead. Your details are already filled in.' +
     '<a class="btn-cta text-backup">Text My Request to Derek</a><span>Or call <a href="tel:' + LOCAL_BOOKING.PHONE + '">' + LOCAL_BOOKING.PHONE + '</a></span>';

@@ -450,3 +450,32 @@ footer{ background:var(--maroon); color:var(--on-dark-muted); padding:44px 0 32p
 }
 .form-status .text-backup{ display:flex; margin:12px 0 8px; width:100%; text-decoration:none; }
 .form-status span{ font-weight:400; }
+
+/* ---------- REALTOR REWARDS ---------- */
+.rewards-grid{ display:grid; grid-template-columns:1fr minmax(0,500px); gap:56px; align-items:center; }
+.rewards-pitch h2{ font-size:2.2rem; margin-top:10px; color:var(--white); }
+.rewards-lead{ margin-top:14px; font-size:1.1rem; color:var(--on-dark-muted); max-width:520px; }
+.rewards-amount{ margin-top:26px; display:inline-flex; flex-direction:column; padding:18px 26px; border-radius:var(--radius); background:var(--orange); color:var(--on-orange); }
+.rewards-amount b{ font-family:var(--font-head); font-weight:800; font-size:2.6rem; line-height:1.05; }
+.rewards-amount span{ font-weight:700; font-size:1rem; }
+.rewards-points{ list-style:none; margin-top:26px; display:grid; gap:12px; counter-reset:rp; }
+.rewards-points li{ counter-increment:rp; display:flex; gap:14px; align-items:baseline; color:var(--on-dark); font-size:1.02rem; }
+.rewards-points li::before{ content:counter(rp); flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; background:var(--cream); color:var(--maroon); font-family:var(--font-head); font-weight:800; font-size:0.95rem; }
+.rewards-points strong{ color:var(--white); }
+.rewards-small{ margin-top:20px; font-size:0.88rem; color:var(--on-dark-muted); }
+.rewards-form .form-field select{ appearance:auto; }
+.rewards{ scroll-margin-top:var(--header-h); }
+@media (max-width:900px){ .rewards-grid{ grid-template-columns:1fr; gap:36px; } .rewards-pitch h2{ font-size:1.75rem; } }
+
+/* Realtor Rewards: the agent's QR code after sign-up, and the "Referred by" note clients see */
+.qr-panel{ text-align:center; }
+.qr-panel h2{ font-size:1.55rem; }
+.qr-card{ display:block; width:100%; max-width:340px; margin:4px auto 18px; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,0.18); }
+.qr-actions{ display:grid; gap:10px; }
+.qr-actions .btn-cta{ width:100%; min-height:50px; justify-content:center; }
+.qr-actions .btn-cta[hidden]{ display:none; }
+.qr-copy{ min-height:46px; border:1.5px solid var(--maroon); border-radius:8px; background:var(--white); color:var(--maroon); font:600 0.98rem var(--font-head); cursor:pointer; }
+.qr-copy:hover{ background:var(--cream-light); }
+.qr-code-line{ margin-top:14px; color:var(--ink); }
+.qr-panel .form-note a{ color:var(--maroon); text-decoration:underline; font-weight:700; }
+.ref-note{ margin:0 0 14px; padding:10px 12px; border-radius:8px; background:var(--cream); border-left:4px solid var(--orange); color:var(--ink); font-size:0.9rem; }
