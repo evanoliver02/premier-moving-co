@@ -15,6 +15,7 @@ var LOCAL_BOOKING = {
   EMAIL: 'pmovingco@gmail.com',
   PHONE: '909-362-1291',
   WEB3_KEY: 'a190236a-e89e-453d-bc57-84dc058930ee'                 // Web3Forms access key (public, safe to have here). Empty = use FormSubmit
+  , SHEET_URL: 'https://script.google.com/macros/s/AKfycbyYews6xiNw7qX0wC5DFhEsrS7AHcTuNV0pubY1YLwGy6rZtagbOFjsk1959hrs7Fs/exec'                // Google Sheet lead tracker (Apps Script web app URL). Empty = email only
 };
 
 // Emails a form to us and returns true only if the service confirms it. Used by both forms on the site.
@@ -23,6 +24,7 @@ async function sendLead(form) {
   // Client came from a Realtor Rewards QR code: tag the request with the agent
   var ref = form.id !== 'rewardsForm' && window.REFERRAL && REFERRAL.current();
   if (ref) { data.set('Referred by agent', ref.agent || '(name not given)'); data.set('Referral code', ref.code); data.set('_subject', data.get('_subject') + ' (Realtor referral: ' + (ref.agent || ref.code) + ')'); }
+  logToSheet(form, data);
   var url = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), wait = 35000;
   if (LOCAL_BOOKING.WEB3_KEY) {
     var mail = new FormData();
@@ -42,6 +44,18 @@ async function sendLead(form) {
     console.error('Form email:', answer.message);
   } catch (err) { console.error('Form email:', err); }
   return false;
+}
+
+// Adds the request to the Google Sheet tracker too. Fire and forget: the email is still the confirmation.
+function logToSheet(form, data) {
+  if (!LOCAL_BOOKING.SHEET_URL) return;
+  try {
+    var row = new URLSearchParams();
+    row.append('kind', form.id === 'rewardsForm' ? 'agent' : 'lead');
+    if (data.get('_honey')) row.append('botcheck', 'on');
+    data.forEach(function (v, k) { if (k.charAt(0) !== '_' && String(v).trim()) row.append(k, v); });
+    fetch(LOCAL_BOOKING.SHEET_URL, { method: 'POST', mode: 'no-cors', body: row, keepalive: true }).catch(function () {});
+  } catch (e) {}
 }
 
 // Backup when the email service fails: a button that texts Derek with everything the customer filled in
