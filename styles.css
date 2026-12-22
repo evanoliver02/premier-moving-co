@@ -502,3 +502,20 @@ footer{ background:var(--maroon); color:var(--on-dark-muted); padding:44px 0 32p
   .rewards-pitch h2{ font-size:2.2rem; }
   .rewards-amount b{ font-size:2.6rem; }
 }
+
+/* Phones: routes and photos become side-swipe rows so the page is shorter to scroll */
+.swipe-hint{ display:none; }
+@media (max-width:700px){
+  .swipe-hint{ display:block; margin:-28px 0 14px; text-align:right; font-family:var(--font-head); font-weight:600; font-size:0.86rem; }
+  .routes .swipe-hint{ color:var(--cream); }
+  .gallery .swipe-hint{ margin-top:0; color:var(--maroon); }
+  .route-grid, .photo-grid{
+    display:flex; gap:12px; overflow-x:auto; overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none;
+    margin:0 -18px; padding:4px 18px 18px; scroll-padding:0 18px;
+  }
+  .route-grid::-webkit-scrollbar, .photo-grid::-webkit-scrollbar{ display:none; }
+  .route-link{ flex:0 0 68%; scroll-snap-align:start; height:auto; padding:18px 16px; }
+  .shot{ flex:0 0 62%; scroll-snap-align:start; }
+  .shot:hover img{ transform:none; }
+}
