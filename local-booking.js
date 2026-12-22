@@ -9,7 +9,7 @@
   Example: RATES: { 2: 120, 3: 165, 4: 210 }, MIN_HOURS: 2
 */
 var LOCAL_BOOKING = {
-  RATES: { 2: 110, 3: 145, 4: 185 }, // dollars per hour, by number of movers (0 = Derek quotes it)
+  RATES: { 2: 120, 3: 145, 4: 180 }, // dollars per hour, by number of movers (0 = Derek quotes it)
   MIN_HOURS: 2,                // shortest job you book
   TRUCK_FEE: 0,                // extra charge when the customer books your truck (0 = no extra / not shown)
   EMAIL: 'pmovingco@gmail.com',
