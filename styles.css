@@ -542,3 +542,19 @@ footer{ background:var(--maroon); color:var(--on-dark-muted); padding:44px 0 32p
   .rev-grid{ gap:12px; margin:0 -18px; padding:4px 18px 18px; scroll-padding:0 18px; }
   .rev-card{ flex-basis:82%; padding:22px; }
 }
+
+/* Service and guide pages (built by tools/build-routes.mjs from tools/guides.mjs) */
+.route-body .prose{ max-width:820px; }
+.prose h2{ margin-top:44px; }
+.prose h2:first-child{ margin-top:0; }
+.prose a{ color:var(--maroon-soft); text-decoration:underline; }
+.prose .tips a{ color:var(--maroon-soft); }
+.rate-table td:nth-child(2){ font-weight:700; color:var(--ink); }
+.steps-list{ list-style:decimal; padding-left:22px; display:grid; gap:10px; color:var(--muted); }
+.steps-list b{ color:var(--ink); }
+.check-list.dark{ grid-template-columns:1fr; gap:10px; }
+.check-list.dark li{ color:var(--ink); }
+.check-list.dark li::before{ content:""; flex:none; width:8px; height:8px; margin-top:9px; border-radius:50%; background:var(--maroon-soft); }
+.more-routes.left{ justify-content:flex-start; margin:8px 0 6px; }
+.faq-list details p a{ color:var(--maroon-soft); text-decoration:underline; }
+.prose .more-routes a{ text-decoration:none; color:var(--maroon); }

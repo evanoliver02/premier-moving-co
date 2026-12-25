@@ -1,6 +1,7 @@
 // Builds one page per moving route, plus the home page's route cards, sitemap.xml and robots.txt.
 // Edit the ROUTES list below, then run from the project folder:  node tools/build-routes.mjs
 import fs from 'node:fs';
+import { GUIDES, GUIDE_NAMES } from './guides.mjs';
 
 const SITE = 'https://premiermovingusa.com'; // change this if you get your own domain
 const PHONE = '909-362-1291';
@@ -245,7 +246,7 @@ ${ld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replace(/<
     </button>
     <div class="nav-right">
       <nav class="nav-links" id="navLinks" aria-label="Main">
-        <a href="../#how-it-works">How It Works</a>
+        <a href="../#realtor-rewards">Realtor Rewards</a>
         <a href="../#routes">Popular Routes</a>
         <a href="../southern-california-local-movers/">Local Moves</a>
         <a href="../#reviews">Reviews</a>
@@ -268,10 +269,20 @@ ${main}</main>
       <div class="footer-col">
         <h3>Explore</h3>
         <ul>
-          <li><a href="../#how-it-works">How It Works</a></li>
+          <li><a href="../#realtor-rewards">Realtor Rewards</a></li>
           <li><a href="../#routes">Popular Routes</a></li>
           <li><a href="../southern-california-local-movers/">Local Moves</a></li>
           <li><a href="../#reviews">Reviews</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="../moving-labor/">Moving Labor</a></li>
+          <li><a href="../truck-loading-help/">Truck Loading Help</a></li>
+          <li><a href="../long-distance-movers/">Long Distance Moving</a></li>
+          <li><a href="../moving-cost/">Moving Cost</a></li>
+          <li><a href="../moving-out-of-california/">Moving Out of California</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -367,6 +378,7 @@ function localPage() {
   </div>
 </section>
 <script src="../local-booking.js" defer></script>
+<script src="../referral.js" defer></script>
 
 <section class="route-body">
   <div class="wrap split">
@@ -449,6 +461,87 @@ for (const r of ROUTES) {
   fs.writeFileSync(`${r.slug}/index.html`, page(r));
 }
 
+// Service and guide pages (content in tools/guides.mjs)
+const stripTags = h => h.replace(/<[^>]+>/g, '');
+function guidePage(g) {
+  const url = `${SITE}/${g.slug}/`;
+  const provider = { '@type': 'MovingCompany', name: 'Premier Moving Co.', url: SITE + '/', telephone: '+1-909-362-1291', image: SITE + '/logo.png' };
+  const ld = [
+    g.article
+      ? { '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.desc, url, image: SITE + '/logo.png', author: { '@type': 'Organization', name: 'Premier Moving Co.' }, publisher: { '@type': 'Organization', name: 'Premier Moving Co.', logo: { '@type': 'ImageObject', url: SITE + '/logo.png' } }, dateModified: new Date().toISOString().slice(0, 10) }
+      : { '@context': 'https://schema.org', '@type': 'Service', name: g.h1, description: g.desc, url, provider, areaServed: { '@type': 'State', name: 'California' } },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: stripTags(a) } })) },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: g.crumb, item: url }] },
+  ];
+  const routeLinks = ROUTES.map(r => `<a href="../${r.slug}/">California to ${esc(r.state)}</a>`).join('\n        ');
+  const booking = g.booking ? `
+<section class="local-band" id="book">
+  <div class="wrap">
+    <div class="local-head">
+      <div class="local-head-text">
+        <h2>Book Online in 2 Minutes</h2>
+        <p>Pick a service and a date. Derek will call or text to confirm.</p>
+      </div>
+    </div>
+    <div data-local-booking></div>
+    <noscript><p class="routes-note">Call or text Derek at <a href="tel:${PHONE}">${PHONE}</a> to book.</p></noscript>
+  </div>
+</section>
+<script src="../local-booking.js" defer></script>
+<script src="../referral.js" defer></script>
+` : '';
+  return shell({ title: g.title, desc: g.desc, slug: g.slug, ld, main: `<section class="page-hero page-hero-compact on-dark">
+  <div class="wrap">
+    <p class="crumbs"><a href="../">Home</a> / ${esc(g.crumb)}</p>
+    <div class="eyebrow">${esc(g.eyebrow)}</div>
+    <h1>${esc(g.h1)}</h1>
+    <p class="lead">${esc(g.lead)}</p>
+    <div class="actions">
+      <a href="tel:${CALL}" class="btn-cta">${ICON_PHONE} Call Derek: ${CALL}</a>
+      ${g.booking ? '<a href="#book" class="text-link">Or book online in 2 minutes</a>' : `<a href="sms:${PHONE}" class="text-link">Or text Derek for a quote</a>`}
+    </div>
+  </div>
+</section>
+${booking}
+<section class="route-body">
+  <div class="wrap prose">
+${g.sections.map(sec => `    <h2>${esc(sec.h2)}</h2>${sec.html.replace('ROUTE_LINKS', routeLinks)}`).join('\n')}
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Questions</div>
+      <h2>Common questions</h2>
+    </div>
+    <div class="faq-list">
+      ${g.faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('\n      ')}
+    </div>
+    <div class="sec-head" style="margin:56px auto 18px">
+      <h2 style="font-size:1.4rem">Related pages</h2>
+    </div>
+    <div class="more-routes">
+        ${g.related.map(sl => `<a href="../${sl}/">${esc(GUIDE_NAMES[sl] || sl)}</a>`).join('\n        ')}
+    </div>
+  </div>
+</section>
+
+<section class="final-cta on-dark" aria-labelledby="finalCtaTitle">
+  <div class="wrap">
+    <h2 id="finalCtaTitle">${esc(g.ctaTitle)}</h2>
+    <p>${esc(g.ctaText)}</p>
+    <a href="tel:${CALL}" class="btn-cta">${ICON_PHONE} Call Now: ${CALL}</a>
+    <p class="alt">Prefer to text? <a href="sms:${PHONE}">Text Derek</a> or <a href="../#quote">fill out the quote form</a>.</p>
+  </div>
+</section>
+` });
+}
+for (const g of GUIDES) {
+  fs.mkdirSync(g.slug, { recursive: true });
+  fs.writeFileSync(`${g.slug}/index.html`, guidePage(g));
+}
+
 // Home page cards, between the ROUTE CARDS markers in index.html
 const cards = ROUTES.map(r => `      <a class="route-link" href="${r.slug}/">
         <span class="from">California to</span>
@@ -466,8 +559,8 @@ fs.writeFileSync('index.html', home.slice(0, a + start.length) + '\n' + cards + 
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['', LOCAL_SLUG + '/', ...ROUTES.map(r => r.slug + '/')].map(p => `  <url><loc>${SITE}/${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+${['', LOCAL_SLUG + '/', ...GUIDES.map(g => g.slug + '/'), ...ROUTES.map(r => r.slug + '/')].map(p => `  <url><loc>${SITE}/${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
 </urlset>
 `);
 fs.writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
-console.log(`Built the local moving page, ${ROUTES.length} route pages, home page cards, sitemap.xml and robots.txt.`);
+console.log(`Built the local moving page, ${GUIDES.length} service/guide pages, ${ROUTES.length} route pages, home page cards, sitemap.xml and robots.txt.`);
