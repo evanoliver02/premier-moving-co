@@ -1,7 +1,8 @@
 // Builds one page per moving route, plus the home page's route cards, sitemap.xml and robots.txt.
 // Edit the ROUTES list below, then run from the project folder:  node tools/build-routes.mjs
 import fs from 'node:fs';
-import { GUIDES, GUIDE_NAMES } from './guides.mjs';
+import { GUIDES, GUIDE_NAMES, PRICES } from './guides.mjs';
+import { CITIES } from './cities.mjs';
 
 const SITE = 'https://premiermovingusa.com'; // change this if you get your own domain
 const PHONE = '909-362-1291';
@@ -104,6 +105,62 @@ const ROUTES = [
       ['Humidity and summer storms', 'Hot, humid summers and afternoon storms are common. Good wrapping keeps furniture protected at unloading.'],
       ['Hurricane season on the coast', 'Storms can reach inland North Carolina from June to November. We keep you updated if weather affects delivery.'],
       ['A true cross-country trip', 'With 2,400+ miles to cover, setting clear pickup and delivery windows up front keeps everyone on the same page.'],
+    ] },
+  { slug: 'california-to-new-york', state: 'New York',
+    cities: [['New York City', 2790], ['Buffalo', 2550], ['Rochester', 2620], ['Albany', 2830]],
+    intro: 'New York is about as far as a move from Southern California gets, coast to coast across the whole country.',
+    tips: [
+      ['Plan for city access', 'Many New York City buildings need a reserved elevator, a certificate of insurance and set move-in hours. Ask your building for its rules early and share them with us.'],
+      ['Parking takes planning', 'Street parking for a moving truck is hard to find in the city. Knowing where the truck can stop helps delivery day go smoothly.'],
+      ['Upstate winters', 'Buffalo, Rochester and Albany get heavy snow. Winter moves upstate need flexible dates and a plan for icy walkways.'],
+    ] },
+  { slug: 'california-to-south-carolina', state: 'South Carolina',
+    cities: [['Charleston', 2470], ['Columbia', 2370], ['Greenville', 2240], ['Myrtle Beach', 2530]],
+    intro: 'South Carolina draws Californians with its coastline, mild winters and lower cost of living, from Greenville to Charleston.',
+    tips: [
+      ['Hurricane season on the coast', 'Charleston and Myrtle Beach can see storms from June through November. We watch the forecast and keep you updated about delivery.'],
+      ['Humidity is hard on furniture', 'Hot, humid summers can affect wood and leather. Good wrapping and quick unloading protect them.'],
+      ['A true cross-country trip', 'At well over 2,000 miles, this move takes several days on the road, so we set clear pickup and delivery windows up front.'],
+    ] },
+  { slug: 'california-to-oklahoma', state: 'Oklahoma',
+    cities: [['Oklahoma City', 1330], ['Tulsa', 1440], ['Norman', 1320], ['Edmond', 1345]],
+    intro: 'Oklahoma is mostly a straight run east on I-40, making Oklahoma City one of the simpler long-distance moves from Southern California.',
+    tips: [
+      ['Spring storm season', 'Spring brings severe thunderstorms to Oklahoma. We keep an eye on the weather and adjust delivery timing if a storm rolls through.'],
+      ['Summer heat on I-40', 'The drive crosses the desert and the plains, both hot in summer. Keep heat-sensitive items with you in the car.'],
+      ['Room to spread out', 'Many Oklahoma moves are into larger homes. Tell us which rooms things go to so unloading is quick.'],
+    ] },
+  { slug: 'california-to-montana', state: 'Montana',
+    cities: [['Bozeman', 1060], ['Missoula', 1160], ['Billings', 1200], ['Helena', 1180]],
+    intro: 'Montana moves head north on I-15 through Utah and Idaho, ending in some of the most open country in the West.',
+    tips: [
+      ['Winter comes early', 'Snow can arrive in Montana by October and last into spring. Winter moves get flexible dates and a careful route.'],
+      ['Long drives between towns', 'Much of this route crosses open country with few services, so we plan stops and timing before the trip.'],
+      ['Rural and mountain driveways', 'Gravel roads and steep driveways are common. Telling us about access ahead of time helps us plan the truck.'],
+    ] },
+  { slug: 'california-to-alabama', state: 'Alabama',
+    cities: [['Birmingham', 2050], ['Huntsville', 2080], ['Mobile', 1950], ['Montgomery', 2080]],
+    intro: 'Alabama moves usually head east on I-10 or I-20, with Huntsville, Birmingham and Mobile the most common stops.',
+    tips: [
+      ['Heat, humidity and storms', 'Alabama summers are hot and humid with afternoon storms. Wrapping furniture well keeps it dry at unloading.'],
+      ['Gulf Coast hurricane season', 'Mobile can see storms from June through November. We keep you updated if weather affects delivery.'],
+      ['Plan the long drive', 'At around 2,000 miles, this is a multi-day trip, so we set your pickup and delivery windows up front.'],
+    ] },
+  { slug: 'california-to-missouri', state: 'Missouri',
+    cities: [['Kansas City', 1620], ['St. Louis', 1840], ['Springfield', 1600], ['Columbia', 1740]],
+    intro: 'Missouri sits right in the middle of the country, with Kansas City and St. Louis at either end of the state.',
+    tips: [
+      ['Four real seasons', 'Missouri has cold, icy winters and hot, humid summers. Spring and fall are the easiest times to move.'],
+      ['Spring storms', 'Severe thunderstorms are common in spring. We watch the forecast and adjust delivery timing when needed.'],
+      ['Older homes and stairs', 'Many St. Louis and Kansas City homes have narrow stairways and basements. Let us know so we bring the right crew.'],
+    ] },
+  { slug: 'california-to-new-mexico', state: 'New Mexico',
+    cities: [['Albuquerque', 790], ['Santa Fe', 850], ['Las Cruces', 780], ['Rio Rancho', 800]],
+    intro: 'New Mexico is a fairly short long-distance move from Southern California, with Albuquerque about a day and a half away by truck.',
+    tips: [
+      ['High desert climate', 'Albuquerque and Santa Fe sit at high altitude, with hot summer days and cold winter nights. Plan unloading for the cooler part of the day.'],
+      ['Santa Fe winters', 'Santa Fe gets real snow in winter. Winter moves there need a little more flexibility on dates.'],
+      ['Dry air', 'Very dry air can affect pianos and wood instruments. Ask us how to prepare them for the move.'],
     ] },
 ];
 
@@ -285,6 +342,10 @@ ${main}</main>
           <li><a href="../long-distance-movers/">Long Distance Moving</a></li>
           <li><a href="../moving-cost/">Moving Cost</a></li>
           <li><a href="../moving-out-of-california/">Moving Out of California</a></li>
+          <li><a href="../pods-loading-help/">PODS Loading Help</a></li>
+          <li><a href="../packing-and-furniture-protection/">Packing Services</a></li>
+          <li><a href="../apartment-movers/">Apartment Movers</a></li>
+          <li><a href="../same-day-movers/">Same-Day Movers</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -392,6 +453,10 @@ function localPage() {
           ${AREAS.map(([c, list]) => `<tr><td>${esc(c)}</td><td>${esc(list)}</td></tr>`).join('\n          ')}
         </tbody>
       </table>
+      <h3 class="sub-h">Popular cities</h3>
+      <ul class="area-chips links">
+        ${CITIES.map(c => `<li><a href="../${citySlug(c)}/">${esc(c.name)}</a></li>`).join('')}
+      </ul>
       <p class="small-note">Don't see your city? If it's in Southern California, we can help. Just ask.</p>
     </div>
     <div>
@@ -544,6 +609,135 @@ for (const g of GUIDES) {
   fs.writeFileSync(`${g.slug}/index.html`, guidePage(g));
 }
 
+
+// City pages (content in tools/cities.mjs)
+const CITY_BY = Object.fromEntries(CITIES.map(c => [c.slug, c]));
+function citySlug(c) { return 'movers-' + c.slug; }
+const SERVICE_LINKS = [['moving-labor', 'Hourly moving labor'], ['truck-loading-help', 'Truck loading help'], ['pods-loading-help', 'PODS & container loading'], ['packing-and-furniture-protection', 'Packing & furniture wrapping'], ['apartment-movers', 'Apartment moves'], ['same-day-movers', 'Same-day moves'], ['long-distance-movers', 'Long distance moves']];
+function cityPage(c) {
+  const slug = citySlug(c), url = `${SITE}/${slug}/`;
+  const where = c.kind === 'county' ? c.name : `${c.name}, CA`;
+  const { RATES, MIN } = PRICES;
+  const r2 = RATES[2], r3 = RATES[3], r4 = RATES[4];
+  const title = `Movers in ${where} | Local & Long Distance | Premier Moving Co.`;
+  const desc = `Local movers in ${where}: full moves, truck and PODS loading help and moves out of state. 2 movers from $${r2}/hr. Book online or call Derek: ${CALL}.`;
+  const areaWord = c.kind === 'county' ? 'cities' : 'neighborhoods';
+  const someAreas = c.areas.slice(0, 4).join(', ');
+  const faqs = [
+    [`How much do movers cost in ${c.name}?`, `Our ${c.name} moving crews are $${r2}/hour for 2 movers, $${r3}/hour for 3 movers and $${r4}/hour for 4 movers, with a ${MIN}-hour minimum. Derek confirms your price by text before moving day.`],
+    [`Which ${areaWord} do you serve in ${c.name}?`, `All of ${c.name}, including )} and ${c.areas[c.areas.length - 1]}.`],
+    [`Can you just load or unload my rental truck or PODS in ${c.name}?`, 'Yes. If you already have a rental truck, PODS or other moving container, our crew can load it, unload it, or both, billed by the hour.'],
+    [`Do you move people from ${c.name} to other states?`, 'Yes. We load your home, wrap and protect your furniture, and deliver and unload at your new home in any state. Call Derek for a free quote.'],
+  ];
+  const ld = [
+    { '@context': 'https://schema.org', '@type': 'MovingCompany', name: 'Premier Moving Co.', url, telephone: `+1-${CALL}`, email: 'pmovingco@gmail.com', image: `${SITE}/logo.png`, priceRange: '$',
+      areaServed: c.kind === 'county' ? { '@type': 'AdministrativeArea', name: `${c.name}, CA` } : { '@type': 'City', name: c.name, containedInPlace: { '@type': 'AdministrativeArea', name: `${c.county}, CA` } } },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Local Moves', item: `${SITE}/${LOCAL_SLUG}/` }, { '@type': 'ListItem', position: 3, name: `Movers in ${c.name}`, item: url }] },
+  ];
+  const nearby = c.nearby.map(s => CITY_BY[s]).filter(Boolean);
+  const others = CITIES.filter(o => o !== c && !c.nearby.includes(o.slug));
+  const callBtn = `<a href="tel:${CALL}" class="btn-cta">${ICON_PHONE} Call Derek: ${CALL}</a>`;
+  return shell({ title, desc, slug, ld, main: `<section class="page-hero page-hero-compact on-dark">
+  <div class="wrap">
+    <p class="crumbs"><a href="../">Home</a> / <a href="../${LOCAL_SLUG}/">Local Moves</a> / ${esc(c.name)}</p>
+    <div class="eyebrow">${esc(c.county)} Movers</div>
+    <h1>Movers in ${esc(where)}</h1>
+    <p class="lead">Family-owned movers serving ${esc(someAreas)} and all of ${esc(c.name)}. 2 movers from $${r2}/hour.</p>
+    <div class="actions">
+      ${callBtn}
+      <a href="#book" class="text-link">Or book online in 2 minutes</a>
+    </div>
+  </div>
+</section>
+
+<section class="local-band" id="book">
+  <div class="wrap">
+    <div class="local-head">
+      <div class="local-head-text">
+        <h2>Book Your ${esc(c.name)} Move</h2>
+        <p>Pick a service and a date. Derek will call or text to confirm.</p>
+      </div>
+    </div>
+    <div data-local-booking></div>
+    <noscript><p class="routes-note">Call or text Derek at <a href="tel:${CALL}">${CALL}</a> to book.</p></noscript>
+  </div>
+</section>
+<script src="../local-booking.js" defer></script>
+<script src="../referral.js" defer></script>
+
+<section class="route-body">
+  <div class="wrap split">
+    <div>
+      <h2>Moving in ${esc(c.name)}</h2>
+      <p>${esc(c.intro)}</p>
+      <h3 class="sub-h">${c.kind === 'county' ? 'Cities we serve' : 'Neighborhoods we serve'}</h3>
+      <ul class="area-chips">
+        ${c.areas.map(a => `<li>${esc(a)}</li>`).join('')}
+      </ul>
+      <h3 class="sub-h">${esc(c.name)} moving rates</h3>
+      <table class="city-table rate-table">
+        <thead><tr><th scope="col">Crew</th><th scope="col">Hourly rate</th><th scope="col">${MIN}-hour minimum</th></tr></thead>
+        <tbody>
+          ${Object.entries(RATES).filter(([, v]) => v > 0).map(([n, v]) => `<tr><td>${n} movers</td><td>$${v}/hour</td><td>$${v * MIN}</td></tr>`).join('\n          ')}
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h2>Tips for moving in ${esc(c.name)}</h2>
+      <ul class="tips">
+        ${c.tips.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('\n        ')}
+      </ul>
+      <h3 class="sub-h">Services in ${esc(c.name)}</h3>
+      <ul class="area-chips links">
+        ${SERVICE_LINKS.map(([s, n]) => `<li><a href="../${s}/">${esc(n)}</a></li>`).join('')}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Questions</div>
+      <h2>Moving in ${esc(c.name)}: common questions</h2>
+    </div>
+    <div class="faq-list">
+      ${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n      ')}
+    </div>
+    <div class="sec-head" style="margin:56px auto 18px">
+      <h2 style="font-size:1.4rem">Nearby areas we serve</h2>
+    </div>
+    <div class="more-routes">
+        ${nearby.map(o => `<a href="../${citySlug(o)}/">Movers in ${esc(o.name)}</a>`).join('\n        ')}
+        ${others.slice(0, 4).map(o => `<a href="../${citySlug(o)}/">Movers in ${esc(o.name)}</a>`).join('\n        ')}
+        <a href="../${LOCAL_SLUG}/">All of Southern California</a>
+    </div>
+    <div class="sec-head" style="margin:40px auto 18px">
+      <h2 style="font-size:1.4rem">Moving out of state from ${esc(c.name)}?</h2>
+    </div>
+    <div class="more-routes">
+        ${ROUTES.slice(0, 8).map(o => `<a href="../${o.slug}/">${esc(c.name)} to ${esc(o.state)}</a>`).join('\n        ')}
+        <a href="../long-distance-movers/">Any other state</a>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta on-dark" aria-labelledby="finalCtaTitle">
+  <div class="wrap">
+    <h2 id="finalCtaTitle">Moving in ${esc(c.name)}? Call Derek Today.</h2>
+    <p>Free, no-pressure quotes for local and long-distance moves.</p>
+    <a href="tel:${CALL}" class="btn-cta">${ICON_PHONE} Call Now: ${CALL}</a>
+    <p class="alt">Prefer to text? <a href="sms:${PHONE}">Text Derek</a> or <a href="../#quote">fill out the quote form</a>.</p>
+  </div>
+</section>
+` });
+}
+for (const c of CITIES) {
+  fs.mkdirSync(citySlug(c), { recursive: true });
+  fs.writeFileSync(`${citySlug(c)}/index.html`, cityPage(c));
+}
+
 // Realtor Rewards page: sign-up form, and each agent's QR code (referral.js)
 const REWARDS_SLUG = 'realtor-rewards';
 const REWARDS_SECTION = `<section class="how rewards on-dark" id="realtor-rewards">
@@ -633,11 +827,21 @@ const a = home.indexOf(start), b = home.indexOf(end);
 if (a < 0 || b < a) throw new Error('index.html is missing the ROUTE CARDS markers');
 fs.writeFileSync('index.html', home.slice(0, a + start.length) + '\n' + cards + '\n      ' + home.slice(b));
 
+// Home page city links, between the CITY LINKS markers
+{
+  const home2 = fs.readFileSync('index.html', 'utf8');
+  const s2 = '<!-- CITY LINKS START (built by tools/build-routes.mjs) -->', e2 = '<!-- CITY LINKS END -->';
+  const a2 = home2.indexOf(s2), b2 = home2.indexOf(e2);
+  if (a2 < 0 || b2 < a2) throw new Error('index.html is missing the CITY LINKS markers');
+  const links = CITIES.map(c => `      <li><a href="${citySlug(c)}/">${esc(c.name)}</a></li>`).join('\n');
+  fs.writeFileSync('index.html', home2.slice(0, a2 + s2.length) + '\n' + links + '\n      ' + home2.slice(b2));
+}
+
 // Sitemap and robots.txt so Google finds every page
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['', LOCAL_SLUG + '/', REWARDS_SLUG + '/', ...GUIDES.map(g => g.slug + '/'), ...ROUTES.map(r => r.slug + '/')].map(p => `  <url><loc>${SITE}/${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+${['', LOCAL_SLUG + '/', REWARDS_SLUG + '/', ...CITIES.map(c => citySlug(c) + '/'), ...GUIDES.map(g => g.slug + '/'), ...ROUTES.map(r => r.slug + '/')].map(p => `  <url><loc>${SITE}/${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
 </urlset>
 `);
 fs.writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);

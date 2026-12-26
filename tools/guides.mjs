@@ -288,6 +288,153 @@ export const GUIDES = [
     ctaTitle: 'Want a Price for Your Move? Call Derek Today.',
     ctaText: 'Free, no-pressure quotes for state-to-state moves.',
   },
+  {
+    slug: 'pods-loading-help',
+    title: `PODS Loading & Unloading Help in SoCal | From $${r2}/hr`,
+    desc: `Hire movers to load or unload your PODS, U-Box or moving container anywhere in Southern California. 2 movers $${r2}/hr. Book online or call Derek.`,
+    crumb: 'PODS Loading Help',
+    eyebrow: 'Moving Container Help',
+    h1: 'PODS & Moving Container Loading Help',
+    lead: `Our crew loads and unloads PODS, U-Box and other moving containers across Southern California, packed tight for the trip. 2 movers from $${r2}/hour.`,
+    booking: true,
+    sections: [
+      { h2: 'You rent the container, we do the heavy lifting', html: `
+      <p>PODS and other container companies drop off the container and haul it to your new home, but they don't load it for you. That's where we come in. You book the container, and we send a crew by the hour to load it, unload it at the other end, or both.</p>
+      ${rateTable}
+      <p class="small-note">Derek confirms your price by text before moving day. Book online in about 2 minutes, or call <a href="tel:909-362-1291">909-362-1291</a>.</p>` },
+      { h2: 'How we load a moving container', html: `
+      <ul class="tips">
+        <li><b>Heaviest items first, against the back wall</b><span>Appliances, dressers and other heavy pieces go in first so the weight sits low and balanced.</span></li>
+        <li><b>Tight, floor-to-ceiling tiers</b><span>We build the load in tiers from the back to the doors, filling gaps so nothing can slide when the container is lifted and driven.</span></li>
+        <li><b>Furniture wrapped and protected</b><span>Furniture is wrapped in moving blankets and corners are protected before it goes in.</span></li>
+        <li><b>Strapped and secured</b><span>Each section is strapped to the container's tie-downs, so the load stays put for the whole trip.</span></li>
+      </ul>` },
+      { h2: 'Containers we load and unload', html: `
+      <p>We work with PODS, U-Haul U-Box, ABF U-Pack ReloCubes, 1-800-PACK-RAT and other portable storage containers, plus storage units and rental trucks. Containers can be loaded in your driveway or on the street where your container company allows it.</p>
+      <p>Moving out of state? Loading a container here and hiring help to unload it at your new home is often cheaper than a full-service move. Learn more about <a href="../long-distance-moving-cost/">long distance moving costs</a> or our <a href="../truck-loading-help/">truck loading help</a>.</p>` },
+    ],
+    faqs: [
+      ['Does PODS offer moving help?', 'PODS delivers and transports the container, but loading and unloading are up to you. Most people hire a local moving crew, like ours, to do the loading by the hour.'],
+      ['How long does it take to load a PODS container?', `A 16-foot container for a one- or two-bedroom home usually takes 2 to 3 hours with 2 movers. Larger homes go faster with 3 or 4 movers. Our minimum is ${MIN} hours.`],
+      ['How much does PODS loading help cost?', `Our crews are $${r2}/hour for 2 movers, $${r3}/hour for 3 movers and $${r4}/hour for 4 movers, with a ${MIN}-hour minimum.`],
+      ['Is a moving container cheaper than a moving company?', 'Often, yes, especially for long-distance moves. You pay the container company to transport your things and only pay movers for the hours spent loading and unloading.'],
+      ['Can you unload my container when it arrives?', 'Yes, anywhere in Southern California. If you are moving here from another state, we can unload your container at your new home.'],
+    ],
+    related: ['truck-loading-help', 'moving-labor', 'long-distance-moving-cost'],
+    ctaTitle: 'Container Arriving Soon? Call Derek Today.',
+    ctaText: 'Book loading or unloading help for your PODS or moving container.',
+  },
+  {
+    slug: 'packing-and-furniture-protection',
+    title: 'Packing Services & Furniture Wrapping in Southern California',
+    desc: 'Movers and packers in Southern California. Our crew packs your home, wraps furniture in moving blankets and loads it safely. Call Derek for a free quote.',
+    crumb: 'Packing Services',
+    eyebrow: 'Movers & Packers',
+    h1: 'Packing Services & Furniture Protection',
+    lead: 'Let our crew pack your home, wrap your furniture and load it all safely, so you can focus on everything else about your move.',
+    booking: false,
+    sections: [
+      { h2: 'Packing done right, from the first box to the last', html: `
+      <p>Packing is the most time-consuming part of any move. Our crew can pack your whole home or just the hard parts, like the kitchen, fragile items and artwork, and label every box by room so unpacking is easy.</p>
+      <ul class="tips">
+        <li><b>Full packing</b><span>We pack every room, from the kitchen and closets to the garage, and label each box with its room.</span></li>
+        <li><b>Partial packing</b><span>You pack the easy rooms, and we handle the kitchen, dishes, glassware, lamps and other fragile things.</span></li>
+        <li><b>Packing on moving day or the day before</b><span>We can pack the day before your move, or pack and load on the same day for smaller homes.</span></li>
+      </ul>` },
+      { h2: 'Furniture wrapping and protection', html: `
+      <p>Every move we do includes careful furniture protection. Before anything goes on the truck, we wrap furniture in thick moving blankets, protect corners and edges, and shrink-wrap upholstered pieces and mattresses to keep them clean.</p>
+      <ul class="tips">
+        <li><b>Blanket-wrapped furniture</b><span>Dressers, tables, cabinets and headboards are wrapped so they arrive without scratches or dents.</span></li>
+        <li><b>Shrink-wrapped upholstery</b><span>Couches, chairs and mattresses are wrapped to keep out dust, dirt and moisture.</span></li>
+        <li><b>Tight, organized loading</b><span>Boxes and furniture are stacked tight and strapped in so nothing shifts on the road. See photos of our loads on our <a href="../#gallery">home page</a>.</span></li>
+      </ul>` },
+      { h2: 'What packing costs', html: `
+      <p>Packing is quoted by the size of your home and how much you want us to pack. Derek will walk through it with you and give you a clear, no-pressure price, including packing time, before moving day.</p>
+      <p>Moving out of state? Packing is especially worth it for long-distance moves, where everything needs to survive days on the road. See our <a href="../long-distance-movers/">long distance moving</a> page.</p>` },
+    ],
+    faqs: [
+      ['Do you offer packing services?', 'Yes. We can pack your entire home or just selected rooms and fragile items, and we label every box by room.'],
+      ['Is furniture wrapping included in my move?', 'Yes. We wrap furniture in moving blankets and protect corners on every move, local or long distance.'],
+      ['How long does packing take?', 'A one-bedroom apartment usually takes a few hours to pack. Larger homes may take a full day, so we often pack the day before moving day.'],
+      ['Do you provide boxes and packing supplies?', 'Ask Derek when you call. He can include boxes, tape and packing paper in your quote, or you can use your own.'],
+      ['Should I pack anything myself?', 'Keep valuables, important documents, medications and anything you need right away with you in your car.'],
+    ],
+    related: ['southern-california-local-movers', 'long-distance-movers', 'moving-cost'],
+    ctaTitle: 'Want Help Packing? Call Derek Today.',
+    ctaText: 'Free, no-pressure quotes for packing and moving in Southern California.',
+  },
+  {
+    slug: 'same-day-movers',
+    title: `Same-Day & Last-Minute Movers in Southern California | From $${r2}/hr`,
+    desc: `Need movers today? Premier Moving Co. takes same-day and last-minute moves across Southern California when the schedule allows. Call Derek: 909-362-1291.`,
+    crumb: 'Same-Day Movers',
+    eyebrow: 'Last-Minute Moving Help',
+    h1: 'Same-Day & Last-Minute Movers',
+    lead: 'Plans changed? When our schedule allows, we can send a crew the same day or the next day anywhere in Southern California.',
+    booking: true,
+    sections: [
+      { h2: 'Need movers today? Call first.', html: `
+      <p>For a same-day or next-day move, calling is the fastest way to get on the schedule. Call or text Derek at <a href="tel:909-362-1291">909-362-1291</a> with your addresses, home size and what needs to move, and he'll tell you right away what's possible.</p>
+      ${rateTable}
+      <p class="small-note">Same-day availability depends on the day's schedule, so it isn't guaranteed. Weekends and the end of the month fill up first.</p>` },
+      { h2: 'Common last-minute moves', html: `
+      <ul class="tips">
+        <li><b>Loading a truck that's already rented</b><span>Your rental truck or container is ready and your help fell through. We can often fill in the same day.</span></li>
+        <li><b>Small moves and single items</b><span>A few rooms, a storage unit or one heavy piece of furniture.</span></li>
+        <li><b>Move-out deadlines</b><span>Lease ending sooner than expected, or a closing date that moved up.</span></li>
+      </ul>` },
+      { h2: 'How to spot a legit moving company', html: `
+      <p>Last-minute moves are when people are most likely to get burned. A legitimate mover gives you a clear price before the job, doesn't demand a large cash deposit up front, and has real reviews you can read. We confirm your price by text before moving day and have hundreds of five-star reviews on <a href="../#reviews">our home page</a>.</p>` },
+    ],
+    faqs: [
+      ['Can you move me today?', 'Often, yes, when the schedule allows. Call or text Derek at 909-362-1291 and he will tell you right away if a crew is available.'],
+      ['Do same-day moves cost more?', `No. Same-day moves are billed at our regular hourly rates: $${r2}/hour for 2 movers, with a ${MIN}-hour minimum.`],
+      ['What is the best way to book a last-minute move?', 'Call instead of booking online. A phone call is the fastest way to check today\'s schedule.'],
+      ['How do I know if a moving company is legit?', 'Look for a clear price before moving day, real customer reviews, and no large cash deposit up front. Be careful with any mover who won\'t give you a price in writing.'],
+    ],
+    related: ['moving-labor', 'truck-loading-help', 'southern-california-local-movers'],
+    ctaTitle: 'Need Movers Fast? Call Derek Now.',
+    ctaText: 'Same-day and last-minute moves across Southern California, when the schedule allows.',
+  },
+  {
+    slug: 'apartment-movers',
+    title: `Apartment Movers in Southern California | From $${r2}/hr`,
+    desc: `Apartment and condo movers across Southern California. Stairs, elevators and tight parking handled with care. 2 movers $${r2}/hr. Book online or call Derek.`,
+    crumb: 'Apartment Movers',
+    eyebrow: 'Apartment & Condo Moves',
+    h1: 'Apartment Movers in Southern California',
+    lead: `Careful movers for apartments, condos and townhomes, including stairs, elevators and tight parking. 2 movers from $${r2}/hour.`,
+    booking: true,
+    sections: [
+      { h2: 'Apartment moves, priced by the hour', html: `
+      <p>Most studio and one-bedroom apartment moves take 2 movers just a few hours. You only pay for the time we work.</p>
+      ${rateTable}
+      <p class="small-note">Derek confirms your price by text before moving day. Book online in about 2 minutes, or call <a href="tel:909-362-1291">909-362-1291</a>.</p>` },
+      { h2: 'Stairs, elevators and parking, handled', html: `
+      <ul class="tips">
+        <li><b>Stairs and walk-ups</b><span>Second- and third-floor walk-ups are routine for us. Tell us about stairs when you book so we send the right crew size.</span></li>
+        <li><b>Elevator reservations</b><span>Many buildings ask you to reserve the freight elevator and set move-in hours. Book it early and let us know the time window.</span></li>
+        <li><b>Tight parking</b><span>Let us know where the truck can park, like a loading zone or a reserved spot, so we aren't carrying everything down the block.</span></li>
+        <li><b>Protecting shared spaces</b><span>We wrap furniture and take care in hallways, doorways and elevators so your deposit stays safe.</span></li>
+      </ul>` },
+      { h2: 'Apartment move checklist', html: `
+      <ul class="tips">
+        <li><b>Check your building's move rules</b><span>Ask about move hours, elevator reservations and any certificate of insurance requirements.</span></li>
+        <li><b>Measure big furniture</b><span>Make sure couches and bed frames fit through the new place's doors and stairwells.</span></li>
+        <li><b>Book early for the end of the month</b><span>Most leases end on the last day of the month, so those dates fill up first.</span></li>
+      </ul>
+      <p>Renting your own truck? We can just do the loading and unloading. See <a href="../moving-labor/">moving labor</a>.</p>` },
+    ],
+    faqs: [
+      ['How much do apartment movers cost?', `Our crews are $${r2}/hour for 2 movers, $${r3}/hour for 3 movers and $${r4}/hour for 4 movers, with a ${MIN}-hour minimum. Most one-bedroom apartments take 2 movers about 2 to 4 hours.`],
+      ['Do you charge extra for stairs?', 'We bill by the hour, so stairs simply take a little more time. Tell us about stairs when you book so we can plan the right crew.'],
+      ['How many movers do I need for an apartment?', 'Two movers are usually enough for a studio or one-bedroom. Three movers make larger apartments and long carries much faster.'],
+      ['Can you move me out of my apartment and into storage?', 'Yes. We can move you into a storage unit, a rental truck or a moving container.'],
+    ],
+    related: ['moving-labor', 'southern-california-local-movers', 'moving-cost'],
+    ctaTitle: 'Moving Apartments? Call Derek Today.',
+    ctaText: 'Free, no-pressure quotes for apartment and condo moves across Southern California.',
+  },
 ];
 
 // Short names used in "related pages" links and the footer
@@ -299,4 +446,8 @@ export const GUIDE_NAMES = {
   'moving-out-of-california': 'Moving Out of California',
   'long-distance-moving-cost': 'Long Distance Moving Cost',
   'southern-california-local-movers': 'Local Moves',
+  'pods-loading-help': 'PODS Loading Help',
+  'packing-and-furniture-protection': 'Packing Services',
+  'same-day-movers': 'Same-Day Movers',
+  'apartment-movers': 'Apartment Movers',
 };

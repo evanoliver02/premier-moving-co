@@ -571,3 +571,12 @@ footer{ background:var(--maroon); color:var(--on-dark-muted); padding:44px 0 32p
 .more-routes.left{ justify-content:flex-start; margin:8px 0 6px; }
 .faq-list details p a{ color:var(--maroon-soft); text-decoration:underline; }
 .prose .more-routes a{ text-decoration:none; color:var(--maroon); }
+
+/* ---------- CITY PAGES ---------- */
+.sub-h{ font-size:1.05rem; margin:26px 0 12px; }
+.area-chips{ list-style:none; display:flex; flex-wrap:wrap; gap:8px; margin:0 0 6px; padding:0; }
+.area-chips li{ padding:6px 12px; border-radius:999px; background:var(--cream-light); border:1px solid var(--cream-line); font-size:0.9rem; color:var(--ink); }
+.area-chips.links li{ padding:0; }
+.area-chips.links a{ display:block; padding:6px 12px; color:var(--maroon); font-weight:600; }
+.area-chips.links a:hover{ text-decoration:underline; text-underline-offset:3px; }
+.home-cities{ margin-top:26px; }
