@@ -359,8 +359,6 @@ footer{ background:var(--maroon); color:var(--on-dark-muted); padding:44px 0 32p
 /* ---------- REVIEW TOTAL (reviews section) ---------- */
 .rev-total{ display:inline-flex; align-items:center; gap:10px; margin-top:16px; padding:8px 16px; border-radius:999px; background:var(--cream); font-family:var(--font-head); font-weight:700; font-size:0.95rem; color:var(--ink); }
 .rev-total .stars{ color:var(--maroon-soft); }
-.rev-sources{ margin-top:12px; font-size:0.9rem; color:var(--muted); }
-.rev-sources b{ font-family:var(--font-head); font-weight:700; color:var(--ink); letter-spacing:0.01em; }
 
 /* Local moving band on the home page */
 .local-band{ background:var(--cream-light); }
