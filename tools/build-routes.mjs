@@ -207,7 +207,7 @@ function page(r) {
 }
 
 // Shared page frame: head, header, footer and mobile call bar
-function shell({ title, desc, slug, ld, main }) {
+function shell({ title, desc, slug, ld, main, scripts = '' }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -248,7 +248,7 @@ ${ld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replace(/<
     </button>
     <div class="nav-right">
       <nav class="nav-links" id="navLinks" aria-label="Main">
-        <a href="../#realtor-rewards">Realtor Rewards</a>
+        <a href="../realtor-rewards/">Realtor Rewards</a>
         <a href="../#routes">Popular Routes</a>
         <a href="../southern-california-local-movers/">Local Moves</a>
         <a href="../#reviews">Reviews</a>
@@ -271,7 +271,7 @@ ${main}</main>
       <div class="footer-col">
         <h3>Explore</h3>
         <ul>
-          <li><a href="../#realtor-rewards">Realtor Rewards</a></li>
+          <li><a href="../realtor-rewards/">Realtor Rewards</a></li>
           <li><a href="../#routes">Popular Routes</a></li>
           <li><a href="../southern-california-local-movers/">Local Moves</a></li>
           <li><a href="../#reviews">Reviews</a></li>
@@ -323,7 +323,7 @@ ${main}</main>
     document.getElementById('yr').textContent = new Date().getFullYear();
   })();
 </script>
-</body>
+${scripts}</body>
 </html>
 `;
 }
@@ -544,6 +544,82 @@ for (const g of GUIDES) {
   fs.writeFileSync(`${g.slug}/index.html`, guidePage(g));
 }
 
+// Realtor Rewards page: sign-up form, and each agent's QR code (referral.js)
+const REWARDS_SLUG = 'realtor-rewards';
+const REWARDS_SECTION = `<section class="how rewards on-dark" id="realtor-rewards">
+  <div class="wrap rewards-grid">
+    <div class="rewards-pitch">
+      <div class="rewards-top">
+        <img src="../logo.png" alt="" width="96" height="96">
+        <div class="eyebrow">Premier Moving Co.<br>Realtor Rewards</div>
+      </div>
+      <h1>Realtors, get paid for every referral.</h1>
+      <div class="rewards-amount">
+        <b>$300&ndash;$1,000</b>
+        <span>commission per booked move</span>
+      </div>
+      <ol class="rewards-points">
+        <li><span><strong>Sign up free</strong> and get your own QR code</span></li>
+        <li><span><strong>Share it</strong> with clients who are moving</span></li>
+        <li><span><strong>Get paid</strong> when they book with us</span></li>
+      </ol>
+      <p class="rewards-small">Local and state-to-state moves. Commission based on move size. Questions? Call or text Derek at <a href="tel:909-362-1291">909-362-1291</a>.</p>
+    </div>
+
+    <form class="quote-form rewards-form" id="rewardsForm" action="https://formsubmit.co/pmovingco@gmail.com" method="POST">
+      <h2>Join Realtor Rewards</h2>
+      <p class="form-intro">Sign up and Derek will reach out with how it works.</p>
+      <input type="hidden" name="_subject" value="New Realtor Rewards sign-up">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" id="rewardsNext" value="https://premiermovingusa.com/realtor-rewards/?sent=1">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="rName">Your name</label>
+          <input id="rName" name="Agent name" type="text" autocomplete="name" required>
+        </div>
+        <div class="form-field">
+          <label for="rBrokerage">Brokerage</label>
+          <input id="rBrokerage" name="Brokerage" type="text" autocomplete="organization" required>
+        </div>
+        <div class="form-field">
+          <label for="rPhone">Phone number</label>
+          <input id="rPhone" name="Phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(555) 555-5555" required>
+        </div>
+        <div class="form-field">
+          <label for="rEmail">Email</label>
+          <input id="rEmail" name="Email" type="email" autocomplete="email" required>
+        </div>
+        <div class="form-field">
+          <label for="rArea">Area you serve</label>
+          <input id="rArea" name="Area served" type="text" placeholder="City or county" required>
+        </div>
+        <div class="form-field">
+          <label for="rNow">Client moving? <span class="opt">(optional)</span></label>
+          <select id="rNow" name="Client moving now">
+            <option value="">Choose one</option>
+            <option>Yes, out of state</option>
+            <option>Yes, local move</option>
+            <option>Not right now</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn-cta" id="rewardsSubmit">Sign Me Up</button>
+      <p class="form-note">By signing up, you agree that we may call, text or email you about the program.</p>
+      <p class="form-status" id="rewardsStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+`;
+function rewardsPage() {
+  const title = 'Realtor Rewards: Earn $300-$1,000 per Referral | Premier Moving Co.';
+  const desc = 'Realtors earn $300 to $1,000 for every client who books a move with Premier Moving Co. Sign up free and get your own referral QR code in a minute.';
+  return shell({ title, desc, slug: REWARDS_SLUG, ld: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: title, url: `${SITE}/${REWARDS_SLUG}/`, description: desc, isPartOf: { '@id': `${SITE}/#website` } }], main: REWARDS_SECTION,
+    scripts: '<script src="../local-booking.js" defer></script>\n<script src="../qrcode.js" defer></script>\n<script src="../referral.js" defer></script>\n' });
+}
+fs.mkdirSync(REWARDS_SLUG, { recursive: true });
+fs.writeFileSync(`${REWARDS_SLUG}/index.html`, rewardsPage());
+
 // Home page cards, between the ROUTE CARDS markers in index.html
 const cards = ROUTES.map(r => `      <a class="route-link" href="${r.slug}/">
         <span class="from">California to</span>
@@ -561,7 +637,7 @@ fs.writeFileSync('index.html', home.slice(0, a + start.length) + '\n' + cards + 
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['', LOCAL_SLUG + '/', ...GUIDES.map(g => g.slug + '/'), ...ROUTES.map(r => r.slug + '/')].map(p => `  <url><loc>${SITE}/${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+${['', LOCAL_SLUG + '/', REWARDS_SLUG + '/', ...GUIDES.map(g => g.slug + '/'), ...ROUTES.map(r => r.slug + '/')].map(p => `  <url><loc>${SITE}/${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
 </urlset>
 `);
 fs.writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);

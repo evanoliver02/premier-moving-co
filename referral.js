@@ -35,7 +35,7 @@ var REFERRAL = (function () {
     return base + '-' + tail;
   }
   function clientLink(c, a) { return SITE + '?ref=' + encodeURIComponent(c) + '&a=' + encodeURIComponent(a) + '#quote'; }
-  function myLink(c, a) { return SITE + '?myqr=' + encodeURIComponent(c) + '&a=' + encodeURIComponent(a) + '#realtor-rewards'; }
+  function myLink(c, a) { return SITE + 'realtor-rewards/?myqr=' + encodeURIComponent(c) + '&a=' + encodeURIComponent(a); }
 
   // Draws a printable card: QR code, "Scan to book your move", the agent's name and our phone
   function drawCard(link, a) {
