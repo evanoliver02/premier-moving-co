@@ -172,7 +172,7 @@ const SERVICE = ['Moves to any state', 'Loading &amp; unloading', 'Furniture wra
 
 function page(r) {
   const title = `California to ${r.state} Movers | Premier Moving Co.`;
-  const desc = `Moving from California to ${r.state}? Family-owned Premier Moving Co. handles state-to-state moves to ${r.cities.slice(0, 3).map(c => c[0]).join(', ')} and more. Call or text Derek for a free quote.`;
+  const desc = `Moving from California to ${r.state}? Premier Moving Co. moves families to ${r.cities.slice(0, 2).map(c => c[0]).join(', ')} and more. Call Derek for a free quote.`;
   const others = ROUTES.filter(o => o !== r).map(o => `<a href="../${o.slug}/">California to ${esc(o.state)}</a>`).join('\n        ');
   const faqs = [
     [`How long does a move from California to ${r.state} take?`, `It depends on the distance, the size of your home and your dates. ${r.state} is roughly ${miles(Math.min(...r.cities.map(c => c[1])))} to ${miles(Math.max(...r.cities.map(c => c[1])))} miles from Los Angeles. Derek will give you a clear pickup and delivery plan with your quote.`],
@@ -619,7 +619,7 @@ function cityPage(c) {
   const where = c.kind === 'county' ? c.name : `${c.name}, CA`;
   const { RATES, MIN } = PRICES;
   const r2 = RATES[2], r3 = RATES[3], r4 = RATES[4];
-  const title = `Movers in ${where} | Local & Long Distance | Premier Moving Co.`;
+  const title = `Movers in ${where} | Premier Moving Co.`;
   const desc = `Local movers in ${where}: full moves, truck and PODS loading help and moves out of state. 2 movers from $${r2}/hr. Book online or call Derek: ${CALL}.`;
   const areaWord = c.kind === 'county' ? 'cities' : 'neighborhoods';
   const someAreas = c.areas.slice(0, 4).join(', ');
@@ -806,7 +806,7 @@ const REWARDS_SECTION = `<section class="how rewards on-dark" id="realtor-reward
 </section>
 `;
 function rewardsPage() {
-  const title = 'Realtor Rewards: Earn $300-$1,000 per Referral | Premier Moving Co.';
+  const title = 'Realtor Rewards: Earn $300-$1,000 per Referral';
   const desc = 'Realtors earn $300 to $1,000 for every client who books a move with Premier Moving Co. Sign up free and get your own referral QR code in a minute.';
   return shell({ title, desc, slug: REWARDS_SLUG, ld: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: title, url: `${SITE}/${REWARDS_SLUG}/`, description: desc, isPartOf: { '@id': `${SITE}/#website` } }], main: REWARDS_SECTION,
     scripts: '<script src="../local-booking.js" defer></script>\n<script src="../qrcode.js" defer></script>\n<script src="../referral.js" defer></script>\n' });

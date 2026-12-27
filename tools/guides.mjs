@@ -110,7 +110,7 @@ export const GUIDES = [
   {
     slug: 'long-distance-movers',
     title: 'Long Distance & State-to-State Movers From California',
-    desc: 'Moving out of state? Premier Moving Co. handles long distance and state-to-state moves from Southern California to anywhere in the country. Call Derek for a free quote.',
+    desc: 'Moving out of state? Premier Moving Co. handles long distance moves from Southern California to anywhere in the country. Call Derek for a free quote.',
     crumb: 'Long Distance Moving',
     eyebrow: 'State-to-State Moving',
     h1: 'Long Distance & State-to-State Movers From California',
@@ -190,7 +190,7 @@ export const GUIDES = [
   {
     slug: 'moving-out-of-california',
     title: 'Moving Out of California: Checklist, DMV, Taxes & Costs',
-    desc: 'Moving out of California? A simple checklist for your move: what to do with your car registration and driver license, state taxes, utilities, and how to plan the move itself.',
+    desc: 'Moving out of California? A simple checklist: your car registration and driver license, state taxes, utilities, and how to plan the move itself.',
     crumb: 'Moving Out of California',
     eyebrow: 'Moving Guide',
     h1: 'Moving Out of California: Your Checklist',
@@ -244,7 +244,7 @@ export const GUIDES = [
   {
     slug: 'long-distance-moving-cost',
     title: 'How Much Does It Cost to Move Out of State From California?',
-    desc: 'What does a long distance move from California cost? The main things that set the price of a state-to-state move, your options from cheapest to full service, and how to save.',
+    desc: 'What does a long distance move from California cost? What sets the price of a state-to-state move, your options from cheapest to full service, and how to save.',
     crumb: 'Long Distance Moving Cost',
     eyebrow: 'Moving Cost Guide',
     h1: 'How Much Does It Cost to Move Out of State From California?',
@@ -365,7 +365,7 @@ export const GUIDES = [
   },
   {
     slug: 'same-day-movers',
-    title: `Same-Day & Last-Minute Movers in Southern California | From $${r2}/hr`,
+    title: `Same-Day & Last-Minute Movers in SoCal | From $${r2}/hr`,
     desc: `Need movers today? Premier Moving Co. takes same-day and last-minute moves across Southern California when the schedule allows. Call Derek: 909-362-1291.`,
     crumb: 'Same-Day Movers',
     eyebrow: 'Last-Minute Moving Help',
