@@ -748,16 +748,22 @@ const REWARDS_SECTION = `<section class="how rewards on-dark" id="realtor-reward
         <div class="eyebrow">Premier Moving Co.<br>Realtor Rewards</div>
       </div>
       <h1>Realtors, get paid for every referral.</h1>
-      <div class="rewards-amount">
-        <b>$300&ndash;$1,000</b>
-        <span>commission per booked move</span>
+      <div class="rewards-amounts">
+        <div class="rewards-amount">
+          <b>$300&ndash;$1,000</b>
+          <span>per out-of-state move</span>
+        </div>
+        <div class="rewards-amount local">
+          <b>$50&ndash;$200</b>
+          <span>per local move</span>
+        </div>
       </div>
       <ol class="rewards-points">
         <li><span><strong>Sign up free</strong> and get your own QR code</span></li>
         <li><span><strong>Share it</strong> with clients who are moving</span></li>
         <li><span><strong>Get paid</strong> when they book with us</span></li>
       </ol>
-      <p class="rewards-small">Local and state-to-state moves. Commission based on move size. Questions? Call or text Derek at <a href="tel:909-362-1291">909-362-1291</a>.</p>
+      <p class="rewards-small">Commission is paid for every booked move and depends on the size of the move. Questions? Call or text Derek at <a href="tel:909-362-1291">909-362-1291</a>.</p>
     </div>
 
     <form class="quote-form rewards-form" id="rewardsForm" action="https://formsubmit.co/pmovingco@gmail.com" method="POST">
@@ -806,8 +812,8 @@ const REWARDS_SECTION = `<section class="how rewards on-dark" id="realtor-reward
 </section>
 `;
 function rewardsPage() {
-  const title = 'Realtor Rewards: Earn $300-$1,000 per Referral';
-  const desc = 'Realtors earn $300 to $1,000 for every client who books a move with Premier Moving Co. Sign up free and get your own referral QR code in a minute.';
+  const title = 'Realtor Rewards: Earn Up to $1,000 per Referral';
+  const desc = 'Realtors earn $300-$1,000 per out-of-state move and $50-$200 per local move their clients book. Sign up free and get your own referral QR code.';
   return shell({ title, desc, slug: REWARDS_SLUG, ld: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: title, url: `${SITE}/${REWARDS_SLUG}/`, description: desc, isPartOf: { '@id': `${SITE}/#website` } }], main: REWARDS_SECTION,
     scripts: '<script src="../local-booking.js" defer></script>\n<script src="../qrcode.js" defer></script>\n<script src="../referral.js" defer></script>\n' });
 }
