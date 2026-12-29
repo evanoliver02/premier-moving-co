@@ -637,7 +637,7 @@
     document.getElementById('qDate').min = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
     // Quote form: sendLead and showTextBackup are in local-booking.js, shared with the booking form.
-    var THANKS = 'Thank you! Your request was sent. Derek will be in touch soon.';
+    var THANKS = 'Thank you! Your request was sent.';
     var justSent = /[?&]sent=1\b/.test(location.search);
     function setUpQuoteForm(formId, buttonId, statusId, nextId, anchor){
       var form = document.getElementById(formId);
@@ -646,8 +646,8 @@
       var label = button.textContent;
       document.getElementById(nextId).value = location.origin + location.pathname + '?sent=1#' + anchor;
       if(justSent && location.hash === '#' + anchor){
-        status.className = 'form-status ok';
-        status.textContent = THANKS;
+        // showThanks lives in local-booking.js, which loads after this script
+        document.addEventListener('DOMContentLoaded', function(){ showThanks(status, THANKS); });
         history.replaceState(null, '', location.pathname + '#' + anchor);
       }
       form.addEventListener('submit', async function(e){
@@ -659,8 +659,7 @@
         status.textContent = 'Sending your request. Please keep this page open.';
         if(await sendLead(form)){
           form.reset();
-          status.className = 'form-status ok';
-          status.textContent = THANKS;
+          showThanks(status, THANKS);
         }else{
           showTextBackup(form, status);
         }

@@ -14,6 +14,7 @@ var LOCAL_BOOKING = {
   TRUCK_FEE: 0,                // extra charge when the customer books your truck (0 = no extra / not shown)
   EMAIL: 'pmovingco@gmail.com',
   PHONE: '909-362-1291',
+  REPLY_TIME: 'within 1 hour (7am to 8pm)', // shown in the thank-you message: how fast Derek replies
   WEB3_KEY: 'a190236a-e89e-453d-bc57-84dc058930ee'                 // Web3Forms access key (public, safe to have here). Empty = use FormSubmit
   , SHEET_URL: 'https://script.google.com/macros/s/AKfycbyYews6xiNw7qX0wC5DFhEsrS7AHcTuNV0pubY1YLwGy6rZtagbOFjsk1959hrs7Fs/exec'                // Google Sheet lead tracker (Apps Script web app URL). Empty = email only
 };
@@ -56,6 +57,17 @@ function logToSheet(form, data) {
     data.forEach(function (v, k) { if (k.charAt(0) !== '_' && String(v).trim()) row.append(k, v); });
     fetch(LOCAL_BOOKING.SHEET_URL, { method: 'POST', mode: 'no-cors', body: row, keepalive: true }).catch(function () {});
   } catch (e) {}
+}
+
+// Thank-you after a request is sent: when Derek will reply, plus a button to text him right away
+function showThanks(status, first) {
+  var ref = window.REFERRAL && REFERRAL.current();
+  var body = 'Hi Derek, I just sent a request on your website.' + (ref && ref.agent ? ' ' + ref.agent + ' referred me.' : '');
+  status.className = 'form-status ok';
+  status.innerHTML = first + ' Derek will call or text you ' + LOCAL_BOOKING.REPLY_TIME + '.' +
+    '<span>In a hurry? Text Derek now and he will get right back to you.</span>' +
+    '<a class="btn-cta text-backup">Text Derek</a>';
+  status.querySelector('.text-backup').href = 'sms:' + LOCAL_BOOKING.PHONE + '?&body=' + encodeURIComponent(body);
 }
 
 // Backup when the email service fails: a button that texts Derek with everything the customer filled in
@@ -215,8 +227,7 @@ function showTextBackup(form, status) {
     if (/[?&]sent=1\b/.test(location.search) && location.hash === '#' + anchor) {
       steps.forEach(function (s) { s.hidden = true; });
       form.querySelector('.lb-progress').hidden = true; next.hidden = true;
-      status.className = 'form-status ok';
-      status.textContent = 'Thank you! Your booking request was sent. Derek will call or text you soon to confirm.';
+      showThanks(status, 'Thank you! Your booking request was sent.');
       history.replaceState(null, '', location.pathname + '#' + anchor);
     }
 
@@ -230,8 +241,7 @@ function showTextBackup(form, status) {
       if (await sendLead(form)) {
         form.reset(); steps.forEach(function (s) { s.hidden = true; });
         form.querySelector('.lb-progress').hidden = true; back.hidden = true; submit.hidden = true;
-        status.className = 'form-status ok';
-        status.textContent = 'Thank you! Your booking request was sent. Derek will call or text you soon to confirm.';
+        showThanks(status, 'Thank you! Your booking request was sent.');
       } else {
         showTextBackup(form, status);
         submit.disabled = false; submit.textContent = 'Request My Booking';

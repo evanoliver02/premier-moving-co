@@ -97,11 +97,16 @@ var REFERRAL = (function () {
     // "Referred by" note on the client's booking forms
     var ref = current();
     if (ref) {
+      var who = ref.agent || ref.code;
+      var local = document.querySelector('[data-local-booking]');
+      var localHref = local ? '#' + ((local.closest('section[id]') || {}).id || 'local') : '/southern-california-local-movers/#book';
       document.querySelectorAll('form.quote-form:not(#rewardsForm), form.lb').forEach(function (f) {
         var note = document.createElement('p'); note.className = 'ref-note';
-        note.innerHTML = 'Referred by <b>' + esc(ref.agent || ref.code) + '</b>. Your request will include their referral.';
+        note.innerHTML = 'Referred by <b>' + esc(who) + '</b>. Your request will include their referral.' +
+          (f.classList.contains('lb') ? '' : '<a class="ref-local" href="' + localHref + '">Moving locally? See our hourly prices and book a time &rarr;</a>');
         f.insertBefore(note, f.querySelector('.form-intro') ? f.querySelector('.form-intro').nextSibling : f.firstChild);
       });
+
     }
 
     var form = document.getElementById('rewardsForm');
